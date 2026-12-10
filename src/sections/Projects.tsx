@@ -30,7 +30,7 @@ export default function Projects() {
   const touch = useIsTouch()
   const lite = useLiteFx()
   return (
-    <section id="projetos" className="section isolate">
+    <section id="projetos" className="section isolate max-sm:overflow-x-clip">
       <LightLayer origin="top-right" intensity={1.5} opacity={0.75} />
       <div className="container-x">
         <p className="mb-3 font-mono text-xs tracking-[0.3em] text-white/45 uppercase">03 — Trabalho</p>
