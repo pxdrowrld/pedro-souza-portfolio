@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react';
 
 const CARD =
   'group relative grid place-items-center w-[300px] h-[400px] overflow-hidden rounded-[var(--pixel-card-radius,24px)] isolate outline-none select-none [-webkit-tap-highlight-color:transparent] [&>:not(canvas):not([data-rim])]:relative [&>:not(canvas):not([data-rim])]:z-[1]';
@@ -193,6 +193,7 @@ export default function PixelCard({
   const preset = VARIANTS[variant] || VARIANTS.default;
   const palette = colors ? toList(colors) : preset.colors[tone];
   const focusOff = noFocus ?? preset.noFocus;
+  const glowRgb = useMemo(() => toRgb(glowColor || preset.glow[tone]), [glowColor, preset, tone]);
 
   settingsRef.current = {
     colors: palette.length ? palette : preset.colors[tone],
@@ -204,7 +205,7 @@ export default function PixelCard({
     revealDuration: Math.max(50, revealDuration),
     spotlight: clamp(spotlight, 0, 1),
     glow: clamp(glow, 0, 1),
-    glowColor: toRgb(glowColor || preset.glow[tone]),
+    glowColor: glowRgb,
     opacity: clamp(opacity, 0, 1),
     fade: clamp(fade, 0, 1),
     trigger: TRIGGERS.includes(trigger) ? trigger : 'hover',
@@ -226,7 +227,7 @@ export default function PixelCard({
       raf: 0,
       last: 0,
       time: 0,
-      visible: true,
+      visible: false,
       width: 0,
       height: 0,
       ratio: 1,
@@ -263,14 +264,23 @@ export default function PixelCard({
       introAt: -1
     };
 
+    let measure = true;
+    let measuredWidth = 0;
+    let measuredHeight = 0;
     const build = () => {
       const s = settingsRef.current;
-      const rect = container.getBoundingClientRect();
-      const width = Math.max(1, Math.round(rect.width));
-      const height = Math.max(1, Math.round(rect.height));
+      if (measure) {
+        const rect = container.getBoundingClientRect();
+        measuredWidth = Math.max(1, Math.round(rect.width));
+        measuredHeight = Math.max(1, Math.round(rect.height));
+        measure = false;
+      }
+      const width = measuredWidth;
+      const height = measuredHeight;
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       const key = [width, height, ratio, s.gap, s.pixelSize, s.colors.join(',')].join('|');
       if (key === state.key) return;
+      const firstBuild = !state.key;
       state.key = key;
       state.width = width;
       state.height = height;
@@ -284,6 +294,10 @@ export default function PixelCard({
       const offsetY = (height - (rows - 1) * s.gap) / 2;
       const count = columns * rows;
       const previous = state.presence;
+      if (firstBuild) {
+        state.pointerX = state.spotX = state.originX = width / 2;
+        state.pointerY = state.spotY = state.originY = height / 2;
+      }
       state.count = count;
       state.x = new Float32Array(count);
       state.y = new Float32Array(count);
@@ -330,6 +344,7 @@ export default function PixelCard({
 
     const setActiveState = (value: boolean, x?: number, y?: number) => {
       if (state.active === value) return;
+      build();
       const s = settingsRef.current;
       state.active = value;
       state.changedAt = state.time;
@@ -515,6 +530,7 @@ export default function PixelCard({
     };
 
     const onEnter = (event: PointerEvent) => {
+      build();
       const [x, y] = local(event);
       state.hovering = event.pointerType !== 'touch';
       state.pointerX = x;
@@ -534,6 +550,7 @@ export default function PixelCard({
     };
 
     const onMove = (event: PointerEvent) => {
+      if (!state.key) build();
       const [x, y] = local(event);
       state.pointerX = x;
       state.pointerY = y;
@@ -550,6 +567,7 @@ export default function PixelCard({
     };
 
     const onDown = (event: PointerEvent) => {
+      build();
       const [x, y] = local(event);
       if (state.mode === 'click') {
         state.introAt = -1;
@@ -607,7 +625,7 @@ export default function PixelCard({
     document.addEventListener('pointerdown', onOutside);
 
     const resizeObserver = new ResizeObserver(() => {
-      build();
+      measure = true;
       wake();
     });
     resizeObserver.observe(container);
@@ -627,13 +645,6 @@ export default function PixelCard({
 
     engineRef.current = { onFocus, onBlur, wake, sync };
     state.mode = settingsRef.current.trigger;
-    build();
-    state.pointerX = state.width / 2;
-    state.pointerY = state.height / 2;
-    state.spotX = state.pointerX;
-    state.spotY = state.pointerY;
-    state.originX = state.width / 2;
-    state.originY = state.height / 2;
 
     return () => {
       state.alive = false;
