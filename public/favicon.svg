@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>
+<linearGradient id="b" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#c7d2fe" stop-opacity=".35"/><stop offset="1" stop-color="#c7d2fe" stop-opacity="0"/></linearGradient>
+<clipPath id="c"><rect x="4" y="4" width="56" height="56" rx="16"/></clipPath></defs>
+<g clip-path="url(#c)"><polygon points="38,4 54,4 30,60 6,60" fill="url(#b)"/></g>
+<rect x="4" y="4" width="56" height="56" rx="16" fill="none" stroke="#e9e9ef" stroke-width="3.5"/>
+<circle cx="47" cy="11" r="3" fill="#fff"/></svg>
