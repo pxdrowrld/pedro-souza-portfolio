@@ -29,8 +29,7 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('node_modules/gsap') || id.includes('@gsap')) return 'gsap'
           if (id.includes('node_modules/motion') || id.includes('framer-motion')) return 'motion'
-          if (id.includes('node_modules/react-icons')) return 'icons'
-          if (id.includes('node_modules/react')) return 'react'
+          if (/node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return 'react'
         },
       },
     },
