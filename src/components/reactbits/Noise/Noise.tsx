@@ -142,6 +142,7 @@ const Noise = ({
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
   const blend = BLENDS.includes(blendMode) ? blendMode : 'normal';
+  const hasDustLayer = settings.dust > 0 || settings.scratches > 0;
 
   useEffect(() => {
     const grain = grainRef.current;
@@ -160,12 +161,17 @@ const Noise = ({
     };
   }, [contrast, colored]);
 
+  useEffect(() => () => {
+    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    urlRef.current = '';
+  }, []);
+
   useEffect(() => {
     const root = rootRef.current;
     const grain = grainRef.current;
     const canvas = dustRef.current;
     const ctx = canvas?.getContext('2d');
-    if (!root || !grain || !canvas || !ctx) return undefined;
+    if (!root || !grain) return undefined;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const scratchList: { x: number; age: number; life: number; weight: number; light: boolean; phase: number }[] = [];
     let raf = 0;
@@ -177,6 +183,7 @@ const Noise = ({
     let height = 1;
 
     const paintDust = (s: typeof settings, step: number) => {
+      if (!canvas || !ctx) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -235,6 +242,7 @@ const Noise = ({
     };
 
     const resize = () => {
+      if (!canvas) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = Math.max(1, root.clientWidth);
       height = Math.max(1, root.clientHeight);
@@ -269,7 +277,7 @@ const Noise = ({
     wakeRef.current = wake;
 
     const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(root);
+    if (canvas) resizeObserver.observe(root);
     const visibility = new IntersectionObserver(entries => {
       visible = entries.some(entry => entry.isIntersecting);
       if (visible) wake();
@@ -284,10 +292,8 @@ const Noise = ({
       wakeRef.current = null;
       resizeObserver.disconnect();
       visibility.disconnect();
-      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
-      urlRef.current = '';
     };
-  }, []);
+  }, [hasDustLayer]);
 
   useEffect(() => {
     wakeRef.current?.();
@@ -309,7 +315,7 @@ const Noise = ({
           backgroundSize: `${TILE * settings.size}px ${TILE * settings.size}px`
         }}
       />
-      <canvas ref={dustRef} className={DUST} />
+      {hasDustLayer && <canvas ref={dustRef} className={DUST} />}
       {scanlines > 0 && (
         <div ref={linesRef} className={LINES} style={{ opacity: clamp(scanlines, 0, 1), mixBlendMode: blend }} />
       )}
