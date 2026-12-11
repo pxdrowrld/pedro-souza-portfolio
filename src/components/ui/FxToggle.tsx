@@ -2,7 +2,7 @@ import { LuFeather } from 'react-icons/lu'
 import { setFxMode, useFxMode } from '../../lib/effects'
 
 /**
- * Botão fixo no canto superior direito: liga/desliga o modo leve.
+ * Botão do Header: liga/desliga o modo leve.
  * Fica visível desde o primeiro instante para quem tem um computador mais fraco.
  */
 export default function FxToggle() {

@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import StrokeText from '../reactbits/StrokeText/StrokeText'
 import { profile, navItems } from '../../data/profile'
 import { useReducedMotion } from '../../hooks'
@@ -17,7 +18,7 @@ export default function Footer() {
           <div>
             <p className="mb-3 text-white/40">Navegação</p>
             <ul className="space-y-2">
-              {navItems.map((n) => <li key={n.link}><a className="text-white/75 hover:text-white" href={n.link}>{n.label}</a></li>)}
+              {navItems.map((n) => <li key={n.to}><Link className="text-white/75 hover:text-white" to={n.to}>{n.label}</Link></li>)}
             </ul>
           </div>
           <div>

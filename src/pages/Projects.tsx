@@ -1,0 +1,29 @@
+import ScrollExpand from '../components/reactbits/ScrollExpand/ScrollExpand'
+import LocalProof from '../components/ui/LocalProof'
+import ProjectsSection from '../components/sections/Projects'
+import { usePageTitle, useReducedMotion } from '../hooks'
+
+/** Projetos: os projetos em destaque e a prova de IA local */
+export default function Projects() {
+  usePageTitle('Projetos')
+  const reduced = useReducedMotion()
+  return (
+    <div className="pt-16">
+      <ProjectsSection />
+
+      {/* A janela se abre e mostra como tudo é feito: IA local, sem nuvem, com números reais */}
+      <ScrollExpand
+        useWindowScroll
+        enabled={!reduced}
+        src={`${import.meta.env.BASE_URL}art/room.webp`}
+        alt=""
+        title="Sem nuvem"
+        scrollHint="role"
+        overlayScrim={0.35}
+        className="!h-auto"
+      >
+        <LocalProof />
+      </ScrollExpand>
+    </div>
+  )
+}

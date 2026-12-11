@@ -47,11 +47,10 @@ export const profile = {
   languages: ['Português (pt-BR) — Fluente', 'Inglês — C1 (Avançado)'],
 }
 
+// Menu principal: cada item é uma rota do React Router
 export const navItems = [
-  { label: 'Início', ariaLabel: 'Ir para o início', link: '#inicio' },
-  { label: 'Sobre', ariaLabel: 'Ir para sobre mim', link: '#sobre' },
-  { label: 'Habilidades', ariaLabel: 'Ir para habilidades', link: '#habilidades' },
-  { label: 'Certificações', ariaLabel: 'Ir para certificações', link: '#certificacoes' },
-  { label: 'Projetos', ariaLabel: 'Ir para projetos', link: '#projetos' },
-  { label: 'Contato', ariaLabel: 'Ir para contato', link: '#contato' },
-]
+  { label: 'Início', to: '/' },
+  { label: 'Sobre', to: '/sobre' },
+  { label: 'Projetos', to: '/projetos' },
+  { label: 'Contato', to: '/contato' },
+] as const

@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { lazy, Suspense, useRef } from 'react'
 import { FiArrowDown, FiArrowUpRight, FiGithub } from 'react-icons/fi'
 import SplitText from '../reactbits/SplitText/SplitText'
@@ -99,7 +100,7 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Magnet padding={60} magnetStrength={4}>
-            <StarBorder as="a" href="#projetos" color="#c7d2fe" duration={5} radius={14} className="cta">
+            <StarBorder as={Link} to="/projetos" color="#c7d2fe" duration={5} radius={14} className="cta">
               Ver projetos
             </StarBorder>
           </Magnet>
@@ -116,18 +117,18 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
       </div>
 
       {/* Selo giratório que leva para "Sobre" */}
-      <a href="#sobre" aria-label="PEDRO SOUZA • AI ENGINEER • ir para Sobre" className="absolute right-6 bottom-6 hidden size-32 text-white md:block lg:right-10 lg:bottom-10">
+      <Link to="/sobre" aria-label="PEDRO SOUZA • AI ENGINEER • ir para Sobre" className="absolute right-6 bottom-6 hidden size-32 text-white md:block lg:right-10 lg:bottom-10">
         {/* o selo gira num laço contínuo: só existe com o topo na tela */}
         {visible && (
           <CircularText text="PEDRO SOUZA • AI ENGINEER • " spinDuration={18} onHover="speedUp" size={128} fontSize={12} fontWeight={700} letterSpacing={2} color="#e9e9ef">
             <FiArrowUpRight size={28} className="rotate-90" />
           </CircularText>
         )}
-      </a>
+      </Link>
 
-      <a href="#sobre" aria-label="Rolar para sobre mim" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-white/60 hover:text-white md:hidden">
+      <Link to="/sobre" aria-label="Ir para sobre mim" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-white/60 hover:text-white md:hidden">
         <FiArrowDown size={22} />
-      </a>
+      </Link>
     </section>
   )
 }

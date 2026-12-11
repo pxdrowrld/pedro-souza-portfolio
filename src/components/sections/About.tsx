@@ -10,7 +10,7 @@ import { profile } from '../../data/profile'
 import { projects } from '../../data/projects'
 import { skills } from '../../data/skills'
 import { useIsTouch } from '../../hooks'
-import { scrollToSection } from '../../lib/scroll'
+import { useNavigate } from 'react-router'
 
 const stats = [
   { value: projects.length, label: 'projetos' },
@@ -19,6 +19,7 @@ const stats = [
 
 export default function About() {
   const touch = useIsTouch()
+  const navigate = useNavigate()
   const avatar = profile.avatarUrl ? `${import.meta.env.BASE_URL}${profile.avatarUrl}` : ''
 
   return (
@@ -39,7 +40,7 @@ export default function About() {
               avatarUrl={avatar}
               showUserInfo
               enableTilt={!touch}
-              onContactClick={() => scrollToSection('contato')}
+              onContactClick={() => navigate('/contato')}
             />
           </FadeContent>
 
