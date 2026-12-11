@@ -194,6 +194,11 @@ body {
 @media (max-width: 639px) {
   .fx-toggle { gap: 0.4rem; padding: 0 0.5rem 0 0.6rem; }
 }
+@media (max-width: 359px) {
+  /* telas muito estreitas: o botão do modo leve fica só com o ícone */
+  .fx-switch { display: none; }
+  .fx-toggle { padding: 0 0.6rem; }
+}
 .fx-toggle:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--fg); }
 .fx-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .fx-switch {

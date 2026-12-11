@@ -30,9 +30,9 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <div className="container-x flex h-16 items-center justify-between gap-4">
+      <div className="container-x flex h-16 items-center justify-between gap-2 sm:gap-4">
         <Link to="/" className="shrink-0" aria-label={`${profile.name} — início`}>
-          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" className="logo-img h-7 w-auto" width={111} height={28} />
+          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" className="logo-img h-6 w-auto sm:h-7" width={111} height={28} />
         </Link>
 
         <nav aria-label="Principal" className="hidden md:block">

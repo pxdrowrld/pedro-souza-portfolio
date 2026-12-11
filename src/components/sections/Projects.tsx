@@ -33,7 +33,7 @@ export default function Projects() {
   const lite = useLiteFx()
   const quality = useQuality()
   return (
-    <section id="projetos" className="section isolate max-sm:overflow-x-clip">
+    <section id="projetos" className="section isolate overflow-x-clip">
       <LightLayer origin="top-right" intensity={1.5} opacity={0.75} />
       <div className="container-x">
         <p className="mb-3 font-mono text-xs tracking-[0.3em] text-white/45 uppercase">04 — Trabalho</p>

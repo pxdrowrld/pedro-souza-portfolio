@@ -1,0 +1,181 @@
+OK   [dark 320px] / status 200
+OK   [dark 320px] / sem rolagem lateral — scrollWidth 320 / largura 320
+OK   [dark 320px] / tema aplicado
+OK   [dark 320px] / menu certo para a largura
+OK   [dark 320px] /sobre status 200
+OK   [dark 320px] /sobre sem rolagem lateral — scrollWidth 320 / largura 320
+OK   [dark 320px] /sobre tema aplicado
+OK   [dark 320px] /sobre menu certo para a largura
+OK   [dark 320px] /projetos status 200
+OK   [dark 320px] /projetos sem rolagem lateral — scrollWidth 320 / largura 320
+OK   [dark 320px] /projetos tema aplicado
+OK   [dark 320px] /projetos menu certo para a largura
+OK   [dark 320px] /contato status 200
+OK   [dark 320px] /contato sem rolagem lateral — scrollWidth 320 / largura 320
+OK   [dark 320px] /contato tema aplicado
+OK   [dark 320px] /contato menu certo para a largura
+OK   [dark 320px] sem erros de JavaScript
+OK   [dark 375px] / status 200
+OK   [dark 375px] / sem rolagem lateral — scrollWidth 375 / largura 375
+OK   [dark 375px] / tema aplicado
+OK   [dark 375px] / menu certo para a largura
+OK   [dark 375px] /sobre status 200
+OK   [dark 375px] /sobre sem rolagem lateral — scrollWidth 375 / largura 375
+OK   [dark 375px] /sobre tema aplicado
+OK   [dark 375px] /sobre menu certo para a largura
+OK   [dark 375px] /projetos status 200
+OK   [dark 375px] /projetos sem rolagem lateral — scrollWidth 375 / largura 375
+OK   [dark 375px] /projetos tema aplicado
+OK   [dark 375px] /projetos menu certo para a largura
+OK   [dark 375px] /contato status 200
+OK   [dark 375px] /contato sem rolagem lateral — scrollWidth 375 / largura 375
+OK   [dark 375px] /contato tema aplicado
+OK   [dark 375px] /contato menu certo para a largura
+OK   [dark 375px] sem erros de JavaScript
+OK   [dark 768px] / status 200
+OK   [dark 768px] / sem rolagem lateral — scrollWidth 768 / largura 768
+OK   [dark 768px] / tema aplicado
+OK   [dark 768px] / menu certo para a largura
+OK   [dark 768px] /sobre status 200
+OK   [dark 768px] /sobre sem rolagem lateral — scrollWidth 768 / largura 768
+OK   [dark 768px] /sobre tema aplicado
+OK   [dark 768px] /sobre menu certo para a largura
+OK   [dark 768px] /projetos status 200
+OK   [dark 768px] /projetos sem rolagem lateral — scrollWidth 768 / largura 768
+OK   [dark 768px] /projetos tema aplicado
+OK   [dark 768px] /projetos menu certo para a largura
+OK   [dark 768px] /contato status 200
+OK   [dark 768px] /contato sem rolagem lateral — scrollWidth 768 / largura 768
+OK   [dark 768px] /contato tema aplicado
+OK   [dark 768px] /contato menu certo para a largura
+OK   [dark 768px] sem erros de JavaScript
+OK   [dark 1024px] / status 200
+OK   [dark 1024px] / sem rolagem lateral — scrollWidth 1024 / largura 1024
+OK   [dark 1024px] / tema aplicado
+OK   [dark 1024px] / menu certo para a largura
+OK   [dark 1024px] /sobre status 200
+OK   [dark 1024px] /sobre sem rolagem lateral — scrollWidth 1024 / largura 1024
+OK   [dark 1024px] /sobre tema aplicado
+OK   [dark 1024px] /sobre menu certo para a largura
+OK   [dark 1024px] /projetos status 200
+OK   [dark 1024px] /projetos sem rolagem lateral — scrollWidth 1024 / largura 1024
+OK   [dark 1024px] /projetos tema aplicado
+OK   [dark 1024px] /projetos menu certo para a largura
+OK   [dark 1024px] /contato status 200
+OK   [dark 1024px] /contato sem rolagem lateral — scrollWidth 1024 / largura 1024
+OK   [dark 1024px] /contato tema aplicado
+OK   [dark 1024px] /contato menu certo para a largura
+OK   [dark 1024px] sem erros de JavaScript
+OK   [dark 1440px] / status 200
+OK   [dark 1440px] / sem rolagem lateral — scrollWidth 1440 / largura 1440
+OK   [dark 1440px] / tema aplicado
+OK   [dark 1440px] / menu certo para a largura
+OK   [dark 1440px] /sobre status 200
+OK   [dark 1440px] /sobre sem rolagem lateral — scrollWidth 1440 / largura 1440
+OK   [dark 1440px] /sobre tema aplicado
+OK   [dark 1440px] /sobre menu certo para a largura
+OK   [dark 1440px] /projetos status 200
+OK   [dark 1440px] /projetos sem rolagem lateral — scrollWidth 1440 / largura 1440
+OK   [dark 1440px] /projetos tema aplicado
+OK   [dark 1440px] /projetos menu certo para a largura
+OK   [dark 1440px] /contato status 200
+OK   [dark 1440px] /contato sem rolagem lateral — scrollWidth 1440 / largura 1440
+OK   [dark 1440px] /contato tema aplicado
+OK   [dark 1440px] /contato menu certo para a largura
+OK   [dark 1440px] sem erros de JavaScript
+OK   [light 320px] / status 200
+OK   [light 320px] / sem rolagem lateral — scrollWidth 320 / largura 320
+OK   [light 320px] / tema aplicado
+OK   [light 320px] / menu certo para a largura
+OK   [light 320px] /sobre status 200
+OK   [light 320px] /sobre sem rolagem lateral — scrollWidth 320 / largura 320
+OK   [light 320px] /sobre tema aplicado
+OK   [light 320px] /sobre menu certo para a largura
+OK   [light 320px] /projetos status 200
+OK   [light 320px] /projetos sem rolagem lateral — scrollWidth 320 / largura 320
+OK   [light 320px] /projetos tema aplicado
+OK   [light 320px] /projetos menu certo para a largura
+OK   [light 320px] /contato status 200
+OK   [light 320px] /contato sem rolagem lateral — scrollWidth 320 / largura 320
+OK   [light 320px] /contato tema aplicado
+OK   [light 320px] /contato menu certo para a largura
+OK   [light 320px] sem erros de JavaScript
+OK   [light 375px] / status 200
+OK   [light 375px] / sem rolagem lateral — scrollWidth 375 / largura 375
+OK   [light 375px] / tema aplicado
+OK   [light 375px] / menu certo para a largura
+OK   [light 375px] /sobre status 200
+OK   [light 375px] /sobre sem rolagem lateral — scrollWidth 375 / largura 375
+OK   [light 375px] /sobre tema aplicado
+OK   [light 375px] /sobre menu certo para a largura
+OK   [light 375px] /projetos status 200
+OK   [light 375px] /projetos sem rolagem lateral — scrollWidth 375 / largura 375
+OK   [light 375px] /projetos tema aplicado
+OK   [light 375px] /projetos menu certo para a largura
+OK   [light 375px] /contato status 200
+OK   [light 375px] /contato sem rolagem lateral — scrollWidth 375 / largura 375
+OK   [light 375px] /contato tema aplicado
+OK   [light 375px] /contato menu certo para a largura
+OK   [light 375px] sem erros de JavaScript
+OK   [light 768px] / status 200
+OK   [light 768px] / sem rolagem lateral — scrollWidth 768 / largura 768
+OK   [light 768px] / tema aplicado
+OK   [light 768px] / menu certo para a largura
+OK   [light 768px] /sobre status 200
+OK   [light 768px] /sobre sem rolagem lateral — scrollWidth 768 / largura 768
+OK   [light 768px] /sobre tema aplicado
+OK   [light 768px] /sobre menu certo para a largura
+OK   [light 768px] /projetos status 200
+OK   [light 768px] /projetos sem rolagem lateral — scrollWidth 768 / largura 768
+OK   [light 768px] /projetos tema aplicado
+OK   [light 768px] /projetos menu certo para a largura
+OK   [light 768px] /contato status 200
+OK   [light 768px] /contato sem rolagem lateral — scrollWidth 768 / largura 768
+OK   [light 768px] /contato tema aplicado
+OK   [light 768px] /contato menu certo para a largura
+OK   [light 768px] sem erros de JavaScript
+OK   [light 1024px] / status 200
+OK   [light 1024px] / sem rolagem lateral — scrollWidth 1024 / largura 1024
+OK   [light 1024px] / tema aplicado
+OK   [light 1024px] / menu certo para a largura
+OK   [light 1024px] /sobre status 200
+OK   [light 1024px] /sobre sem rolagem lateral — scrollWidth 1024 / largura 1024
+OK   [light 1024px] /sobre tema aplicado
+OK   [light 1024px] /sobre menu certo para a largura
+OK   [light 1024px] /projetos status 200
+OK   [light 1024px] /projetos sem rolagem lateral — scrollWidth 1024 / largura 1024
+OK   [light 1024px] /projetos tema aplicado
+OK   [light 1024px] /projetos menu certo para a largura
+OK   [light 1024px] /contato status 200
+OK   [light 1024px] /contato sem rolagem lateral — scrollWidth 1024 / largura 1024
+OK   [light 1024px] /contato tema aplicado
+OK   [light 1024px] /contato menu certo para a largura
+OK   [light 1024px] sem erros de JavaScript
+OK   [light 1440px] / status 200
+OK   [light 1440px] / sem rolagem lateral — scrollWidth 1440 / largura 1440
+OK   [light 1440px] / tema aplicado
+OK   [light 1440px] / menu certo para a largura
+OK   [light 1440px] /sobre status 200
+OK   [light 1440px] /sobre sem rolagem lateral — scrollWidth 1440 / largura 1440
+OK   [light 1440px] /sobre tema aplicado
+OK   [light 1440px] /sobre menu certo para a largura
+OK   [light 1440px] /projetos status 200
+OK   [light 1440px] /projetos sem rolagem lateral — scrollWidth 1440 / largura 1440
+OK   [light 1440px] /projetos tema aplicado
+OK   [light 1440px] /projetos menu certo para a largura
+OK   [light 1440px] /contato status 200
+OK   [light 1440px] /contato sem rolagem lateral — scrollWidth 1440 / largura 1440
+OK   [light 1440px] /contato tema aplicado
+OK   [light 1440px] /contato menu certo para a largura
+OK   [light 1440px] sem erros de JavaScript
+OK   menu desktop: Sobre → /sobre — url https://pedro-souza-portfolio.vercel.app/sobre, ativo Sobre
+OK   menu desktop: Projetos → /projetos — url https://pedro-souza-portfolio.vercel.app/projetos, ativo Projetos
+OK   menu desktop: Contato → /contato — url https://pedro-souza-portfolio.vercel.app/contato, ativo Contato
+OK   menu desktop: Início → / — url https://pedro-souza-portfolio.vercel.app/, ativo Início
+OK   API do GitHub: repositórios carregados — 6 repositórios
+OK   API do GitHub: mensagem de erro quando a API falha — Sem conexão com a internet ou o GitHub está fora do ar. Tentar de novo
+OK   API do GitHub: "Tentar de novo" recupera
+OK   tema: botão troca e salva no localStorage — após clique dark, após recarregar dark
+OK   menu celular: abre, navega e fecha — painel aberto: 0
+
+179/179 verificações passaram

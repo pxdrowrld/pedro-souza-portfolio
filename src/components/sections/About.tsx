@@ -28,7 +28,7 @@ export default function About() {
       <div className="container-x">
         <SectionTitle eyebrow="01 — Sobre">Sobre mim</SectionTitle>
 
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] [&>*]:min-w-0">
           <FadeContent effect="develop" duration={1} className="mx-auto w-full max-w-[340px]">
             <ProfileCard
               name={profile.name}
