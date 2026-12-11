@@ -30,7 +30,8 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
 
   return (
     <section id="inicio" ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden">
-      <div className="absolute inset-0 -z-10" aria-hidden="true">
+      {/* a luz some em transparência (máscara), não em cor sólida: a textura do fundo continua sem emenda */}
+      <div className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,#000_calc(100%-12rem),transparent)]" aria-hidden="true">
         {!lite && visible && (
           <Suspense fallback={null}>
             <LightRays
@@ -55,7 +56,6 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
           // Modo leve: a luz que vem de cima vira um degradê estático (sem WebGL)
           <div className="absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_-10%,rgba(230,233,255,0.16),rgba(199,210,254,0.05)_45%,transparent_75%)]" />
         )}
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-[var(--bg)]" />
       </div>
 
       {/* Arte pontilhada: o cursor "queima" o pontilhado e revela a cor (só em telas grandes) */}
