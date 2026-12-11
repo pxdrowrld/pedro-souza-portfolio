@@ -1,0 +1,17 @@
+{
+  "url": "https://pedro-souza-portfolio.vercel.app/sobre",
+  "device": "mobile",
+  "scores": {
+    "performance": 76,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "first-contentful-paint": "2.3 s",
+    "largest-contentful-paint": "3.4 s",
+    "total-blocking-time": "370 ms",
+    "cumulative-layout-shift": "0",
+    "speed-index": "5.5 s"
+  }
+}
