@@ -49,7 +49,7 @@ function LocalFlow() {
       <div className="mx-auto mb-3 flex w-fit items-center gap-2 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-[11px] text-white/55 backdrop-blur-sm">
         <LuCloudOff aria-hidden="true" className="text-[#ffd9b0]" />
         <span className="line-through decoration-[#ffd9b0]/70">nuvem</span>
-        <span className="text-white/60">fora do caminho</span>
+        <span className="text-white/40">fora do caminho</span>
       </div>
       <ol className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-0">
         {nodes.map((n, i) => (
@@ -98,7 +98,7 @@ function PipelineTerminal({ active }: { active: boolean }) {
     <div ref={ref} className="w-full overflow-hidden rounded-2xl border border-white/12 bg-[#07080b]/80 text-left font-mono text-[11px] leading-relaxed shadow-[0_20px_60px_-30px_rgba(0,0,0,0.9)] backdrop-blur-md sm:text-xs">
       <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
         <span className="h-2 w-2 rounded-full bg-white/15" /><span className="h-2 w-2 rounded-full bg-white/15" /><span className="h-2 w-2 rounded-full bg-white/15" />
-        <span className="ml-2 text-[10px] tracking-wide text-white/60">viceclips · terminal</span>
+        <span className="ml-2 text-[10px] tracking-wide text-white/45">viceclips · terminal</span>
       </div>
       <ul className="min-h-[9.5rem] space-y-1 px-3.5 py-3" aria-label="Etapas do ViceClips">
         {pipelineLog.slice(0, shown).map((l, i) => {

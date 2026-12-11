@@ -36,7 +36,7 @@ export default function Projects() {
     <section id="projetos" className="section isolate overflow-x-clip">
       <LightLayer origin="top-right" intensity={1.5} opacity={0.75} />
       <div className="container-x">
-        <p className="mb-3 font-mono text-xs tracking-[0.3em] text-white/60 uppercase">04 — Trabalho</p>
+        <p className="mb-3 font-mono text-xs tracking-[0.3em] text-white/45 uppercase">04 — Trabalho</p>
         <h2 className={lite ? 'lit font-display text-[clamp(3.5rem,13vw,10rem)] leading-none font-bold tracking-[-0.05em]' : 'sr-only'}>Projetos</h2>
         {!lite && (
         <WhenVisible className="-mx-5 h-[clamp(140px,20vw,240px)] sm:mx-0" style={{ contain: 'strict' }} keepMounted>
@@ -76,7 +76,7 @@ export default function Projects() {
 
                   <div>
                     <div className="mb-4 flex flex-wrap items-center gap-3">
-                      <span className="font-mono text-xs tracking-[0.2em] text-white/60 uppercase">{String(i + 1).padStart(2, '0')} · {p.category}</span>
+                      <span className="font-mono text-xs tracking-[0.2em] text-white/45 uppercase">{String(i + 1).padStart(2, '0')} · {p.category}</span>
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px]">
                         <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: p.colors[0] }} />
                         <ShinyText text={p.status} speed={2.5} />
@@ -88,7 +88,7 @@ export default function Projects() {
                       <DecryptedText text={p.name} animateOn="inViewHover" sequential revealDirection="start" speed={40} />
                       </span>
                       {p.provisional && (
-                        <span className="ml-3 align-middle text-xs font-normal tracking-normal text-white/60">(nome provisório)</span>
+                        <span className="ml-3 align-middle text-xs font-normal tracking-normal text-white/45">(nome provisório)</span>
                       )}
                     </h3>
 
@@ -109,7 +109,7 @@ export default function Projects() {
                       ))}
                     </ul>
 
-                    <p className="mt-7 inline-flex items-center gap-2 text-xs text-white/60">
+                    <p className="mt-7 inline-flex items-center gap-2 text-xs text-white/40">
                       <FiLock aria-hidden="true" /> Privado
                     </p>
                   </div>

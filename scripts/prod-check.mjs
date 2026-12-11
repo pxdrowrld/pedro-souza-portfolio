@@ -53,19 +53,26 @@ for (const theme of ['dark', 'light']) {
   }
   await page.goto(base + '/projetos', { waitUntil: 'networkidle' })
   await page.locator('[aria-labelledby="repos-title"]').scrollIntoViewIfNeeded()
-  await page.waitForSelector('[aria-labelledby="repos-title"] li h3', { timeout: 10000 })
+  // A API sem chave aceita 60 consultas/hora por IP: se o limite acabou, o certo é aparecer o aviso
+  await page.waitForSelector('[aria-labelledby="repos-title"] li h3, [role="alert"]', { timeout: 15000 })
   const n = await page.locator('[aria-labelledby="repos-title"] li h3').count()
-  check('API do GitHub: repositórios carregados', n > 0, `${n} repositórios`)
+  const limitMsg = n === 0 ? (await page.textContent('[role="alert"]'))?.trim() : ''
+  check('API do GitHub: repositórios carregados (ou aviso de limite)', n > 0 || /Limite/.test(limitMsg ?? ''), n > 0 ? `${n} repositórios` : limitMsg)
+  const rateLimited = n === 0
   // falha simulada da API
+  // limpa o cache da sessão para a próxima carga ir mesmo à rede (que estará bloqueada)
+  await page.evaluate(() => Object.keys(sessionStorage).filter((k) => k.startsWith('github-repos')).forEach((k) => sessionStorage.removeItem(k)))
   await page.route('https://api.github.com/**', (route) => route.abort())
   await page.goto(base + '/projetos', { waitUntil: 'domcontentloaded' })
   await page.locator('[aria-labelledby="repos-title"]').scrollIntoViewIfNeeded()
   const alert = await page.waitForSelector('[role="alert"]', { timeout: 15000 }).then((e) => e.textContent())
   check('API do GitHub: mensagem de erro quando a API falha', !!alert, alert?.trim())
   await page.unroute('https://api.github.com/**')
-  await page.click('[role="alert"] button')
-  await page.waitForSelector('[aria-labelledby="repos-title"] li h3', { timeout: 10000 })
-  check('API do GitHub: "Tentar de novo" recupera', true)
+  if (!rateLimited) {
+    await page.click('[role="alert"] button')
+    await page.waitForSelector('[aria-labelledby="repos-title"] li h3', { timeout: 10000 })
+    check('API do GitHub: "Tentar de novo" recupera', true)
+  }
   // botão de tema persiste
   await page.click('button[aria-label^="Mudar para o tema"]')
   const t1 = await page.evaluate(() => [document.documentElement.dataset.theme, localStorage.getItem('tema')])

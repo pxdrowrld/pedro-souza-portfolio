@@ -21,8 +21,8 @@ function CourseCard({ course, degree, period, index, lite }: CourseCardProps) {
   const body = (
     <div className="relative p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-[11px] tracking-[0.2em] text-white/60 uppercase">0{index + 1} · {degree}</span>
-        <span className="font-mono text-xs text-white/60">{period || 'Em andamento'}</span>
+        <span className="font-mono text-[11px] tracking-[0.2em] text-white/45 uppercase">0{index + 1} · {degree}</span>
+        <span className="font-mono text-xs text-white/50">{period || 'Em andamento'}</span>
       </div>
       <p className="mt-3 text-xl font-semibold text-white md:text-2xl">
         <DecryptedText text={course} animateOn="inViewHover" sequential speed={30} />
@@ -45,7 +45,7 @@ export default function Education() {
   const lite = useLiteFx()
   return (
     <div className="mt-20">
-      <h3 className="mb-6 font-mono text-xs tracking-[0.3em] text-white/60 uppercase">Formação</h3>
+      <h3 className="mb-6 font-mono text-xs tracking-[0.3em] text-white/45 uppercase">Formação</h3>
 
       <div className="relative isolate overflow-hidden rounded-[28px] border border-white/10 bg-[#0a0b0f]">
         <LightLayer origin="top-left" warm intensity={1.6} opacity={0.85} className="[mask-image:none]" />
@@ -55,7 +55,7 @@ export default function Education() {
           {/* Instituição */}
           <div className="flex flex-col justify-between gap-8">
             <div>
-              <p className="text-sm text-white/60">{inst.full}</p>
+              <p className="text-sm text-white/45">{inst.full}</p>
               {inst.logo ? (
                 <img src={`${import.meta.env.BASE_URL}${inst.logo}`} alt={inst.full} className="mt-4 h-20 w-auto md:h-28" loading="lazy" decoding="async" />
               ) : (

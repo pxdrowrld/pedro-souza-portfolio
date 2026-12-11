@@ -11,7 +11,7 @@ Projeto final da disciplina de desenvolvimento front-end com React.
 
 ## Funcionalidades
 
-- **4 páginas com React Router:** Início, Sobre, Projetos e Contato. Endereços que não existem caem numa página 404 própria.
+- **Página única de rolagem com React Router:** o portfólio é uma página só, feita para ser rolada. O menu usa rotas (`/`, `/sobre`, `/projetos`, `/contato`): cada uma mostra a mesma página e rola até a seção, e o item ativo acompanha a rolagem. Endereços que não existem caem numa página 404 própria.
 - **Layout único:** Header com o menu (vira painel no celular), o conteúdo da página (`<Outlet />`) e Footer.
 - **Consumo de API pública:** a página Projetos lista os repositórios mais recentes do GitHub, com tela de carregando, mensagem de erro e botão "Tentar de novo".
 - **Tema claro e escuro:** escolhido no botão do Header (Context API), salvo no `localStorage`. Na primeira visita, segue o tema do sistema.
@@ -54,18 +54,18 @@ Tema claro:
 
 ```
 src/
-├── App.tsx              # definição das rotas (createBrowserRouter)
+├── App.tsx              # rotas: "/:secao?" (página única) e "*" (404)
 ├── main.tsx             # ponto de entrada: ThemeProvider + App
-├── pages/               # uma página por rota: Home, About, Projects, Contact, NotFound
+├── pages/               # Home (a página única com todas as seções) e NotFound
 ├── components/
 │   ├── layout/          # Layout (Header + Outlet + Footer) e Header
-│   ├── sections/        # blocos grandes de conteúdo usados pelas páginas
+│   ├── sections/        # as seções da página (Hero, Sobre, Projetos, Contato...)
 │   ├── ui/              # peças reutilizáveis: Button, Card, ThemeToggle, SectionTitle...
 │   └── reactbits/       # componentes visuais da biblioteca React Bits
 ├── services/
 │   └── api.ts           # toda chamada de rede: fetch com tempo limite, erros e validação
 ├── contexts/            # ThemeContext (tema claro/escuro)
-├── hooks/               # useTheme, useGithubRepos, usePageTitle, useReducedMotion...
+├── hooks/               # useTheme, useGithubRepos, useActiveSection, usePageTitle...
 ├── lib/                 # lógica sem React: modo leve, qualidade adaptativa, intro
 └── data/                # conteúdo do portfólio: perfil, projetos, skills, certificações
 ```
@@ -109,8 +109,8 @@ O site está na Vercel. O arquivo `vercel.json` manda qualquer endereço para o 
 Cada pasta passa a ter um único motivo para mudar. Uma página só decide o que aparece naquela rota e em que ordem. Os componentes sabem desenhar uma coisa (um botão, um card, uma seção) e não sabem em que página estão. O serviço é o único lugar que conhece URLs, formato da resposta e tratamento de erro da API.
 
 Na prática, isso me ajudou várias vezes neste projeto:
-- Quando juntei o site de uma página só em quatro rotas, as seções não precisaram mudar: só mudou quem as monta.
-- O `Card` e o `Button` são os mesmos na Home, nos repositórios e na página 404.
+- Quando liguei o menu às rotas do React Router, as seções não precisaram mudar: só a página que as monta passou a ler a rota e rolar até a seção certa.
+- O `Card` e o `Button` são os mesmos nos repositórios do GitHub, no Hero e na página 404.
 - Se o GitHub mudar a API amanhã, o conserto fica em `services/api.ts`, e nenhuma tela é tocada.
 
 Também fica mais fácil testar: dá para simular a API falhando sem mexer em nenhum componente. E quem chega no projeto acha as coisas pelo nome da pasta.

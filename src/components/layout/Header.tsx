@@ -1,24 +1,39 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { FiMenu, FiX } from 'react-icons/fi'
 import FxToggle from '../ui/FxToggle'
 import ThemeToggle from '../ui/ThemeToggle'
 import { navItems, profile } from '../../data/profile'
+import { useActiveSection } from '../../hooks'
+import { scrollToSection } from '../../lib/scroll'
 
-const linkClass = ({ isActive }: { isActive: boolean }) =>
-  `nav-link ${isActive ? 'nav-link-active' : ''}`
+const sectionIds = navItems.map((n) => n.sectionId)
+
 
 /** Cabeçalho fixo: logo, menu de rotas e botões de preferência. No celular o menu abre num painel. */
 export default function Header() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const active = useActiveSection(sectionIds)
 
-  // Fecha o painel do celular ao trocar de página (ajuste de estado durante a renderização)
-  const [lastPath, setLastPath] = useState(pathname)
-  if (pathname !== lastPath) {
-    setLastPath(pathname)
-    setOpen(false)
-  }
+  // Cada item é uma rota (/sobre...). A página é única: a rota rola até a seção.
+  // Clicar de novo na rota atual não muda a URL, então rola direto.
+  const item = (n: (typeof navItems)[number]) => (
+    <li key={n.to}>
+      <Link
+        to={n.to}
+        className={`nav-link ${active === n.sectionId ? 'nav-link-active' : ''}`}
+        aria-current={active === n.sectionId ? 'page' : undefined}
+        onClick={() => {
+          setOpen(false)
+          if (pathname === n.to) scrollToSection(n.sectionId)
+        }}
+      >
+        {n.label}
+      </Link>
+    </li>
+  )
+
 
   // Esc fecha o painel
   useEffect(() => {
@@ -37,11 +52,7 @@ export default function Header() {
 
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex items-center gap-1">
-            {navItems.map((n) => (
-              <li key={n.to}>
-                <NavLink to={n.to} end={n.to === '/'} className={linkClass}>{n.label}</NavLink>
-              </li>
-            ))}
+            {navItems.map(item)}
           </ul>
         </nav>
 
@@ -64,11 +75,7 @@ export default function Header() {
       {open && (
         <nav id="menu-mobile" aria-label="Principal" className="mobile-panel md:hidden">
           <ul className="container-x grid gap-1 pb-4">
-            {navItems.map((n) => (
-              <li key={n.to}>
-                <NavLink to={n.to} end={n.to === '/'} className={linkClass}>{n.label}</NavLink>
-              </li>
-            ))}
+            {navItems.map(item)}
           </ul>
         </nav>
       )}

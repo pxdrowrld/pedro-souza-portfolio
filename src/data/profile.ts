@@ -47,10 +47,13 @@ export const profile = {
   languages: ['Português (pt-BR) — Fluente', 'Inglês — C1 (Avançado)'],
 }
 
-// Menu principal: cada item é uma rota do React Router
-export const navItems = [
-  { label: 'Início', to: '/' },
-  { label: 'Sobre', to: '/sobre' },
-  { label: 'Projetos', to: '/projetos' },
-  { label: 'Contato', to: '/contato' },
+// A página é única; cada item do menu é uma rota do React Router que rola até a seção
+export const sectionRoutes = [
+  { slug: '', to: '/', label: 'Início', sectionId: 'inicio', title: undefined },
+  { slug: 'sobre', to: '/sobre', label: 'Sobre', sectionId: 'sobre', title: 'Sobre' },
+  { slug: 'projetos', to: '/projetos', label: 'Projetos', sectionId: 'projetos', title: 'Projetos' },
+  { slug: 'contato', to: '/contato', label: 'Contato', sectionId: 'contato', title: 'Contato' },
 ] as const
+
+/** Itens do menu (Header e Footer) */
+export const navItems = sectionRoutes

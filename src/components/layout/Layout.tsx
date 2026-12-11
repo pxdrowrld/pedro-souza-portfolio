@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
-import { Outlet, ScrollRestoration } from 'react-router'
+import { Outlet } from 'react-router'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ClickSpark from '../reactbits/ClickSpark/ClickSpark'
 import Noise from '../reactbits/Noise/Noise'
@@ -18,7 +18,7 @@ const Dither = lazy(() => import('../reactbits/Dither/Dither'))
 export type LayoutContext = { introDone: boolean }
 
 /**
- * Layout principal (React Router): Header + página atual (Outlet) + Footer,
+ * Layout principal (React Router): Header + página (Outlet) + Footer,
  * mais os efeitos globais que valem para todas as páginas.
  */
 export default function Layout() {
@@ -91,7 +91,6 @@ export default function Layout() {
         <Crosshair color={colors.accent} opacity={0.35} thickness={1} targetEffect="lock" targetSelector="a, button" clickPulse fade={0.6} />
       )}
       {fx && !lite && quality !== 'low' && <Noise opacity={0.05} fps={12} fixed zIndex={60} />}
-      <ScrollRestoration />
     </ClickSpark>
   )
 }

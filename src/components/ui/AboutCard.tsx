@@ -49,10 +49,10 @@ export default function AboutCard() {
             ))}
           </div>
 
-          <footer className="relative mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-dashed border-white/10 pt-5 font-mono text-[11px] tracking-[0.15em] text-white/60 uppercase">
+          <footer className="relative mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-dashed border-white/10 pt-5 font-mono text-[11px] tracking-[0.15em] text-white/45 uppercase">
             <span>{profile.location}</span>
             <span>{profile.institution.full}</span>
-            <span className="text-white/60">{COORDS}</span>
+            <span className="text-white/30">{COORDS}</span>
           </footer>
         </div>
       </div>
