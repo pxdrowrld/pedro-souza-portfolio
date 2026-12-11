@@ -47,7 +47,7 @@ export default function Education() {
     <div className="mt-20">
       <h3 className="mb-6 font-mono text-xs tracking-[0.3em] text-white/45 uppercase">Formação</h3>
 
-      <div className="relative isolate overflow-hidden rounded-[28px] border border-white/10 bg-[#0a0b0f]">
+      <div className="dark-island relative isolate overflow-hidden rounded-[28px] border border-white/10 bg-[#0a0b0f]">
         <LightLayer origin="top-left" warm intensity={1.6} opacity={0.85} className="[mask-image:none]" />
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_0%_0%,rgba(255,228,196,0.07),transparent_60%)]" />
 
