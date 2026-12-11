@@ -1,7 +1,7 @@
-import AnimatedContent from '../components/reactbits/AnimatedContent/AnimatedContent'
+import AnimatedContent from '../reactbits/AnimatedContent/AnimatedContent'
 import SectionTitle from '../ui/SectionTitle'
 import LightLayer from '../ui/LightLayer'
-import { certificationCount, certificationGroups } from '../data/certifications'
+import { certificationCount, certificationGroups } from '../../data/certifications'
 
 /** Certificações: lista enxuta agrupada por área (sem links, só registro) */
 export default function Certifications() {

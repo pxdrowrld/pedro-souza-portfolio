@@ -1,9 +1,9 @@
 import { lazy, Suspense, type CSSProperties } from 'react'
 import WhenVisible from './WhenVisible'
-import { useLiteFx } from '../effects'
-import { resolutionFor, useQuality } from '../quality'
+import { useLiteFx } from '../../lib/effects'
+import { resolutionFor, useQuality } from '../../lib/quality'
 
-const SideRays = lazy(() => import('../components/reactbits/SideRays/SideRays'))
+const SideRays = lazy(() => import('../reactbits/SideRays/SideRays'))
 
 type Origin = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'right' | 'left'
 

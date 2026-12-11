@@ -1,19 +1,19 @@
 import { lazy, Suspense, useState } from 'react'
 import { FiCheck, FiCopy, FiGithub, FiInstagram, FiLinkedin, FiMail } from 'react-icons/fi'
-import TextPressure from '../components/reactbits/TextPressure/TextPressure'
-import GradientText from '../components/reactbits/GradientText/GradientText'
-import Magnet from '../components/reactbits/Magnet/Magnet'
-import Dock from '../components/reactbits/Dock/Dock'
-import AnimatedContent from '../components/reactbits/AnimatedContent/AnimatedContent'
-import GlareHover from '../components/reactbits/GlareHover/GlareHover'
+import TextPressure from '../reactbits/TextPressure/TextPressure'
+import GradientText from '../reactbits/GradientText/GradientText'
+import Magnet from '../reactbits/Magnet/Magnet'
+import Dock from '../reactbits/Dock/Dock'
+import AnimatedContent from '../reactbits/AnimatedContent/AnimatedContent'
+import GlareHover from '../reactbits/GlareHover/GlareHover'
 import WhenVisible from '../ui/WhenVisible'
-import { profile } from '../data/profile'
-import { useIsTouch } from '../hooks'
-import { useLiteFx } from '../effects'
-import { resolutionFor, useQuality } from '../quality'
+import { profile } from '../../data/profile'
+import { useIsTouch } from '../../hooks'
+import { useLiteFx } from '../../lib/effects'
+import { resolutionFor, useQuality } from '../../lib/quality'
 
 // Abre como um link comum (window.open é bloqueado em alguns navegadores e visualizadores)
-const Prism = lazy(() => import('../components/reactbits/Prism/Prism'))
+const Prism = lazy(() => import('../reactbits/Prism/Prism'))
 
 const open = (url: string, newTab = true) => {
   const a = document.createElement('a')

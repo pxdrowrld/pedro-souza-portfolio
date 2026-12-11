@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { useReducedMotion } from './hooks'
+import { useReducedMotion } from '../hooks'
 
 /**
  * Nível de efeitos visuais.

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import type { IconType } from 'react-icons'
 import { LuBrain, LuCloudOff, LuLaptop, LuPackageCheck } from 'react-icons/lu'
-import CountUp from '../components/reactbits/CountUp/CountUp'
-import { labStats, pipelineLog } from '../data/lab'
-import { useNearViewport, useReducedMotion } from '../hooks'
+import CountUp from '../reactbits/CountUp/CountUp'
+import { labStats, pipelineLog } from '../../data/lab'
+import { useNearViewport, useReducedMotion } from '../../hooks'
 
 const CHAR_MS = 26
 const LINE_PAUSE_MS = 420

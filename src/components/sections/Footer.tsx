@@ -1,6 +1,6 @@
-import StrokeText from '../components/reactbits/StrokeText/StrokeText'
-import { profile, navItems } from '../data/profile'
-import { useReducedMotion } from '../hooks'
+import StrokeText from '../reactbits/StrokeText/StrokeText'
+import { profile, navItems } from '../../data/profile'
+import { useReducedMotion } from '../../hooks'
 
 const YEAR = new Date().getFullYear()
 

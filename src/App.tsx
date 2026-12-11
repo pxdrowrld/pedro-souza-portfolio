@@ -8,25 +8,26 @@ import CurvedLoop from './components/reactbits/CurvedLoop/CurvedLoop'
 import Crosshair from './components/reactbits/Crosshair/Crosshair'
 import LineSidebar from './components/reactbits/LineSidebar/LineSidebar'
 import ScrollExpand from './components/reactbits/ScrollExpand/ScrollExpand'
-import LocalProof from './ui/LocalProof'
-import Hero from './sections/Hero'
-import Intro, { shouldPlayIntro } from './ui/Intro'
-import WhenVisible from './ui/WhenVisible'
-import FxToggle from './ui/FxToggle'
-import { useLiteFx } from './effects'
-import { resolutionFor, startQualityGovernor, useQuality } from './quality'
+import LocalProof from './components/ui/LocalProof'
+import Hero from './components/sections/Hero'
+import Intro, { shouldPlayIntro } from './components/ui/Intro'
+import WhenVisible from './components/ui/WhenVisible'
+import FxToggle from './components/ui/FxToggle'
+import { useLiteFx } from './lib/effects'
+import { resolutionFor, startQualityGovernor, useQuality } from './lib/quality'
 import { navItems, profile } from './data/profile'
 
 const Dither = lazy(() => import('./components/reactbits/Dither/Dither'))
-import { scrollToSection, useHashLinks, useIsTouch, useReducedMotion } from './hooks'
+import { useHashLinks, useIsTouch, useReducedMotion } from './hooks'
+import { scrollToSection } from './lib/scroll'
 
 // Seções abaixo da dobra viram chunks separados (carregamento inicial mais leve)
-const About = lazy(() => import('./sections/About'))
-const Skills = lazy(() => import('./sections/Skills'))
-const Certifications = lazy(() => import('./sections/Certifications'))
-const Projects = lazy(() => import('./sections/Projects'))
-const Contact = lazy(() => import('./sections/Contact'))
-const Footer = lazy(() => import('./sections/Footer'))
+const About = lazy(() => import('./components/sections/About'))
+const Skills = lazy(() => import('./components/sections/Skills'))
+const Certifications = lazy(() => import('./components/sections/Certifications'))
+const Projects = lazy(() => import('./components/sections/Projects'))
+const Contact = lazy(() => import('./components/sections/Contact'))
+const Footer = lazy(() => import('./components/sections/Footer'))
 
 const tagline = profile.keywords.join(' ✦ ')
 

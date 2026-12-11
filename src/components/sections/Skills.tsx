@@ -1,13 +1,13 @@
-import LogoLoop from '../components/reactbits/LogoLoop/LogoLoop'
-import OrbitImages from '../components/reactbits/OrbitImages/OrbitImages'
-import MagicBento, { type MagicBentoItem } from '../components/reactbits/MagicBento/MagicBento'
-import CountUp from '../components/reactbits/CountUp/CountUp'
+import LogoLoop from '../reactbits/LogoLoop/LogoLoop'
+import OrbitImages from '../reactbits/OrbitImages/OrbitImages'
+import MagicBento, { type MagicBentoItem } from '../reactbits/MagicBento/MagicBento'
+import CountUp from '../reactbits/CountUp/CountUp'
 import SectionTitle from '../ui/SectionTitle'
 import WhenVisible from '../ui/WhenVisible'
 import LightLayer from '../ui/LightLayer'
-import { skills } from '../data/skills'
-import { useIsTouch, useReducedMotion } from '../hooks'
-import { useLiteFx } from '../effects'
+import { skills } from '../../data/skills'
+import { useIsTouch, useReducedMotion } from '../../hooks'
+import { useLiteFx } from '../../lib/effects'
 
 const groups = [
   { name: 'Front-end', description: 'Interfaces rápidas e animadas', span: 2 },

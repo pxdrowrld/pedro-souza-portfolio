@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { useNearViewport } from '../hooks'
+import { useNearViewport } from '../../hooks'
 
 type Props = { children: ReactNode; className?: string; style?: CSSProperties; margin?: string; keepMounted?: boolean }
 

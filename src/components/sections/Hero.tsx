@@ -1,19 +1,19 @@
 import { lazy, Suspense, useRef } from 'react'
 import { FiArrowDown, FiArrowUpRight, FiGithub } from 'react-icons/fi'
-import SplitText from '../components/reactbits/SplitText/SplitText'
-import BlurText from '../components/reactbits/BlurText/BlurText'
-import ShinyText from '../components/reactbits/ShinyText/ShinyText'
-import StarBorder from '../components/reactbits/StarBorder/StarBorder'
-import Magnet from '../components/reactbits/Magnet/Magnet'
-import CircularText from '../components/reactbits/CircularText/CircularText'
-import { profile } from '../data/profile'
-import { useIsTouch, useNearViewport } from '../hooks'
-import { useLiteFx } from '../effects'
-import { resolutionFor, useQuality } from '../quality'
+import SplitText from '../reactbits/SplitText/SplitText'
+import BlurText from '../reactbits/BlurText/BlurText'
+import ShinyText from '../reactbits/ShinyText/ShinyText'
+import StarBorder from '../reactbits/StarBorder/StarBorder'
+import Magnet from '../reactbits/Magnet/Magnet'
+import CircularText from '../reactbits/CircularText/CircularText'
+import { profile } from '../../data/profile'
+import { useIsTouch, useNearViewport } from '../../hooks'
+import { useLiteFx } from '../../lib/effects'
+import { resolutionFor, useQuality } from '../../lib/quality'
 
 // WebGL/canvas pesados ficam em chunks separados e só carregam com o hero visível
-const LightRays = lazy(() => import('../components/reactbits/LightRays/LightRays'))
-const DitherVeil = lazy(() => import('../components/reactbits/DitherVeil/DitherVeil'))
+const LightRays = lazy(() => import('../reactbits/LightRays/LightRays'))
+const DitherVeil = lazy(() => import('../reactbits/DitherVeil/DitherVeil'))
 
 const art = `${import.meta.env.BASE_URL}art/orb.webp`
 

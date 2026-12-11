@@ -1,4 +1,4 @@
-import type { ProjectPreview as Kind } from '../data/projects'
+import type { ProjectPreview as Kind } from '../../data/projects'
 
 /**
  * Capturas reais de cada projeto (tiradas em 10/12/2026, só com dados fictícios ou de

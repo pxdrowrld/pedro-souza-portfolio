@@ -1,5 +1,5 @@
 import { LuFeather } from 'react-icons/lu'
-import { setFxMode, useFxMode } from '../effects'
+import { setFxMode, useFxMode } from '../../lib/effects'
 
 /**
  * Botão fixo no canto superior direito: liga/desliga o modo leve.
