@@ -339,6 +339,8 @@ html[data-fx='lite'] .about-beam-sweep, html[data-fx='lite'] .about-tab-dot { an
 }
 .nav-link:hover { color: var(--fg); }
 .nav-link-active { color: var(--fg); background: color-mix(in srgb, var(--fg) 8%, transparent); }
+/* painel do celular opaco: o conteúdo da página não pode aparecer por trás dos links */
+.mobile-panel { background: var(--bg); padding-top: 0.25rem; box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.45); }
 .mobile-panel .nav-link { display: flex; padding: 0.8rem 1rem; font-size: 1rem; border-radius: 12px; }
 .icon-btn {
   display: inline-grid;
