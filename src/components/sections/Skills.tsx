@@ -6,7 +6,7 @@ import SectionTitle from '../ui/SectionTitle'
 import WhenVisible from '../ui/WhenVisible'
 import LightLayer from '../ui/LightLayer'
 import { skills } from '../../data/skills'
-import { useIsTouch, useReducedMotion } from '../../hooks'
+import { useIsTouch, useReducedMotion, useThemeColors } from '../../hooks'
 import { useLiteFx } from '../../lib/effects'
 
 const groups = [
@@ -23,6 +23,7 @@ const orbit = ['react', 'typescript', 'python', 'electron', 'ollama', 'nodedotjs
 export default function Skills() {
   const reduced = useReducedMotion()
   const touch = useIsTouch()
+  const colors = useThemeColors()
   const lite = useLiteFx()
 
   const logos = skills.map((s) => ({
@@ -91,13 +92,13 @@ export default function Skills() {
           pauseOnHover
           scaleOnHover
           fadeOut
-          fadeOutColor="#0d0e12"
+          fadeOutColor={colors.bg}
           labels="hover"
           ariaLabel="Tecnologias que utilizo"
         />
       </div>
 
-      <div className="container-x">
+      <div className="container-x dark-island-cards">
         <MagicBento
           items={bento}
           columns={4}

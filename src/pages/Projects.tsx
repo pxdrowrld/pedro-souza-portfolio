@@ -13,6 +13,7 @@ export default function Projects() {
       <ProjectsSection />
 
       {/* A janela se abre e mostra como tudo é feito: IA local, sem nuvem, com números reais */}
+      <div className="dark-island">
       <ScrollExpand
         useWindowScroll
         enabled={!reduced}
@@ -25,6 +26,7 @@ export default function Projects() {
       >
         <LocalProof />
       </ScrollExpand>
+      </div>
 
       <GithubRepos />
     </div>

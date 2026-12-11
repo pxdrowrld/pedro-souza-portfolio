@@ -9,7 +9,7 @@ import StarBorder from '../reactbits/StarBorder/StarBorder'
 import Magnet from '../reactbits/Magnet/Magnet'
 import CircularText from '../reactbits/CircularText/CircularText'
 import { profile } from '../../data/profile'
-import { useIsTouch, useNearViewport } from '../../hooks'
+import { useIsTouch, useNearViewport, useTheme, useThemeColors } from '../../hooks'
 import { useLiteFx } from '../../lib/effects'
 import { resolutionFor, useQuality } from '../../lib/quality'
 
@@ -25,6 +25,8 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
   const lite = useLiteFx()
   const quality = useQuality()
   const touch = useIsTouch()
+  const { theme } = useTheme()
+  const colors = useThemeColors()
 
   return (
     <section id="inicio" ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden">
@@ -33,7 +35,7 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
           <Suspense fallback={null}>
             <LightRays
               raysOrigin="top-center"
-              raysColor="#e6e9ff"
+              raysColor={theme === 'light' ? '#6366f1' : '#e6e9ff'}
               raysSpeed={0.8}
               lightSpread={1.05}
               rayLength={1.9}
@@ -57,7 +59,7 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
       </div>
 
       {/* Arte pontilhada: o cursor "queima" o pontilhado e revela a cor (só em telas grandes) */}
-      <div className="pointer-events-auto absolute top-1/2 right-[3%] hidden aspect-square w-[min(32vw,460px)] -translate-y-1/2 [mask-image:radial-gradient(closest-side,#000_70%,transparent)] lg:block" aria-hidden="true">
+      <div className="pointer-events-auto absolute top-1/2 right-[3%] hidden aspect-square w-[min(32vw,460px)] -translate-y-1/2 [mask-image:radial-gradient(closest-side,#000_70%,transparent)] lg:block invert-on-light" aria-hidden="true">
         {!lite && visible && !touch && (
           <Suspense fallback={null}>
             <DitherVeil key={quality} dpr={resolutionFor(quality, Math.min(window.devicePixelRatio || 1, 2))} src={art} pattern="bayer" pixelSize={3} palette="duotone" inkColor="#0d0e12" paperColor="#c7d2fe" revealRadius={120} rim={0.6} rimColor="#f0abfc" />
@@ -68,6 +70,8 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
       <div className="container-x pointer-events-none relative z-10 w-full pt-24 [&_a]:pointer-events-auto">
         <ShinyText
           text="Portfólio · 2026"
+          color={theme === 'light' ? '#5b5e6b' : undefined}
+          shineColor={theme === 'light' ? '#16171d' : undefined}
           speed={3}
           className="mb-6 inline-block rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 font-mono text-xs tracking-[0.25em] uppercase"
         />
@@ -101,7 +105,7 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Magnet padding={60} magnetStrength={4}>
-            <StarBorder as={Link} to="/projetos" color="#c7d2fe" duration={5} radius={14} className="cta">
+            <StarBorder as={Link} to="/projetos" color={colors.accent} theme={theme} duration={5} radius={14} className="cta">
               Ver projetos
             </StarBorder>
           </Magnet>
@@ -121,7 +125,7 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
       <Link to="/sobre" aria-label="PEDRO SOUZA • AI ENGINEER • ir para Sobre" className="absolute right-6 bottom-6 hidden size-32 text-white md:block lg:right-10 lg:bottom-10">
         {/* o selo gira num laço contínuo: só existe com o topo na tela */}
         {visible && (
-          <CircularText text="PEDRO SOUZA • AI ENGINEER • " spinDuration={18} onHover="speedUp" size={128} fontSize={12} fontWeight={700} letterSpacing={2} color="#e9e9ef">
+          <CircularText text="PEDRO SOUZA • AI ENGINEER • " spinDuration={18} onHover="speedUp" size={128} fontSize={12} fontWeight={700} letterSpacing={2} color={colors.fg}>
             <FiArrowUpRight size={28} className="rotate-90" />
           </CircularText>
         )}

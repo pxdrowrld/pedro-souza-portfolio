@@ -55,7 +55,7 @@ function LocalFlow() {
         {nodes.map((n, i) => (
           <li key={n.title} className="flex flex-col items-center sm:flex-1 sm:flex-row">
             <div className="flex w-full items-center gap-3 rounded-2xl border border-white/12 bg-black/45 px-3.5 py-3 text-left backdrop-blur-md sm:min-h-[6.25rem] sm:flex-col sm:justify-center sm:gap-2 sm:px-3 sm:text-center">
-              <n.icon aria-hidden="true" className="shrink-0 text-xl text-[#c7d2fe]" />
+              <n.icon aria-hidden="true" className="shrink-0 text-xl text-[var(--accent)]" />
               <div>
                 <p className="font-display text-sm font-semibold text-white">{n.title}</p>
                 <p className="text-[11px] leading-snug text-white/55">{n.detail}</p>
@@ -107,7 +107,7 @@ function PipelineTerminal({ active }: { active: boolean }) {
           const tone = l.tone === 'done' ? 'text-[#b9f6ca]' : l.tone === 'cmd' ? 'text-white' : 'text-white/70'
           return (
             <li key={l.text} className={`flex gap-2.5 ${tone}`}>
-              <span className="w-3 shrink-0 text-[#c7d2fe]/80" aria-hidden="true">{l.mark}</span>
+              <span className="w-3 shrink-0 text-[var(--accent)]/80" aria-hidden="true">{l.mark}</span>
               <span>{text}{typing && <span className="term-caret" aria-hidden="true" />}</span>
             </li>
           )

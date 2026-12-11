@@ -8,7 +8,7 @@ import AnimatedContent from '../reactbits/AnimatedContent/AnimatedContent'
 import GlareHover from '../reactbits/GlareHover/GlareHover'
 import WhenVisible from '../ui/WhenVisible'
 import { profile } from '../../data/profile'
-import { useIsTouch } from '../../hooks'
+import { useIsTouch, useThemeColors } from '../../hooks'
 import { useLiteFx } from '../../lib/effects'
 import { resolutionFor, useQuality } from '../../lib/quality'
 
@@ -27,6 +27,7 @@ const open = (url: string, newTab = true) => {
 export default function Contact() {
   const [copied, setCopied] = useState(false)
   const touch = useIsTouch()
+  const colors = useThemeColors()
   const lite = useLiteFx()
   const quality = useQuality()
 
@@ -64,7 +65,7 @@ export default function Contact() {
           {lite ? (
             <p className="lit flex h-full items-center justify-center font-display text-[clamp(2.25rem,8.5vw,7rem)] leading-none font-bold tracking-[-0.04em]">ENTRE EM CONTATO</p>
           ) : (
-            <TextPressure text="ENTRE EM CONTATO" textColor="#e9e9ef" minFontSize={36} weight width italic={false} alpha={false} idle="wave" />
+            <TextPressure text="ENTRE EM CONTATO" textColor={colors.fg} minFontSize={36} weight width italic={false} alpha={false} idle="wave" />
           )}
         </div>
 
@@ -72,7 +73,7 @@ export default function Contact() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Magnet padding={50} magnetStrength={5}>
               <a href={`mailto:${profile.email}`} className="block rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-4">
-                <GradientText colors={['#c7d2fe', '#f0abfc', '#99f6e4', '#c7d2fe']} animationSpeed={6} className="text-lg font-semibold md:text-2xl">
+                <GradientText colors={colors.bg === '#0d0e12' ? ['#c7d2fe', '#f0abfc', '#99f6e4', '#c7d2fe'] : ['#4338ca', '#a21caf', '#0f766e', '#4338ca']} animationSpeed={6} className="text-lg font-semibold md:text-2xl">
                   {profile.email}
                 </GradientText>
               </a>

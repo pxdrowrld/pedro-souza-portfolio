@@ -7,7 +7,7 @@ import Crosshair from '../reactbits/Crosshair/Crosshair'
 import Intro, { shouldPlayIntro } from '../ui/Intro'
 import Header from './Header'
 import Footer from '../sections/Footer'
-import { useIsTouch } from '../../hooks'
+import { useIsTouch, useTheme, useThemeColors } from '../../hooks'
 import { useLiteFx } from '../../lib/effects'
 import { resolutionFor, startQualityGovernor, useQuality } from '../../lib/quality'
 
@@ -24,6 +24,8 @@ export default function Layout() {
   const touch = useIsTouch()
   const lite = useLiteFx()
   const quality = useQuality()
+  const { theme } = useTheme()
+  const colors = useThemeColors()
   const [intro, setIntro] = useState(shouldPlayIntro)
   const endIntro = useCallback(() => setIntro(false), [])
 
@@ -57,12 +59,12 @@ export default function Layout() {
   const context: LayoutContext = { introDone: !intro }
 
   return (
-    <ClickSpark sparkColor={['#ffffff', '#c7d2fe']} sparkCount={9} sparkRadius={22} disabled={lite}>
+    <ClickSpark sparkColor={[colors.fg, colors.accent]} sparkCount={9} sparkRadius={22} disabled={lite}>
       {intro && <Intro onDone={endIntro} />}
       <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
 
       {/* Pontilhado retrô global: bem fraco, atrás de tudo */}
-      {fx && !lite && quality !== 'low' && (
+      {fx && !lite && quality !== 'low' && theme === 'dark' && (
         <div className="dither-bg pointer-events-none fixed inset-0 -z-10 opacity-[0.08] [mask-image:radial-gradient(90%_80%_at_50%_40%,#000,transparent)]" aria-hidden="true">
           <div className="h-full w-full animate-[light-in_2.5s_ease-out_both]">
             <Suspense fallback={null}>
@@ -85,7 +87,7 @@ export default function Layout() {
       </Suspense>
 
       {fx && !lite && !touch && quality !== 'low' && (
-        <Crosshair color="#c7d2fe" opacity={0.35} thickness={1} targetEffect="lock" targetSelector="a, button" clickPulse fade={0.6} />
+        <Crosshair color={colors.accent} opacity={0.35} thickness={1} targetEffect="lock" targetSelector="a, button" clickPulse fade={0.6} />
       )}
       {fx && !lite && quality !== 'low' && <Noise opacity={0.05} fps={12} fixed zIndex={60} />}
       <ScrollRestoration />

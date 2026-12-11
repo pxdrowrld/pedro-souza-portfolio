@@ -2,22 +2,31 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0d0e12" />
-    <title>Pedro Souza | AI Engineer</title>
-    <meta name="claude:search" content="Portfólio pessoal de desenvolvedor de IA e automação, em página única com tema escuro. Mostra apresentação, sobre mim, habilidades, quatro projetos em desenvolvimento e contato, com animações de texto, raios de luz e cards com brilho." />
+    <!-- Aplica o tema salvo antes da primeira pintura (evita piscar o tema errado) -->
+    <script>
+      try {
+        var t = localStorage.getItem('tema')
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.dataset.theme = t
+      } catch (e) { document.documentElement.dataset.theme = 'dark' }
+    </script>
+    <style>html{background:#07080b}html[data-theme='light']{--boot-bg:#f4f4f6;background:#f4f4f6}</style>
+    <title>Pedro Souza | Software Engineer</title>
+    <meta name="claude:search" content="Portfólio pessoal de desenvolvedor de IA e automação, com páginas Início, Sobre, Projetos e Contato, tema claro e escuro. Mostra apresentação, formação, habilidades, certificações, projetos, repositórios do GitHub e contato." />
     <meta name="description" content="Pedro Souza — Automation • AI Engineer • Local AI Focus" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Pedro Souza | AI Engineer" />
+    <meta property="og:title" content="Pedro Souza | Software Engineer" />
     <meta property="og:description" content="Automation • AI Engineer • Local AI Focus" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
-  <body style="background:#07080b">
+  <body>
     <!-- Tela inicial estática: aparece antes do JavaScript (sem flash branco) -->
-    <div id="boot" aria-hidden="true" style="position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#07080b;transition:opacity .4s">
-      <img src="./mark.svg" alt="" width="64" height="64" style="opacity:.9" />
+    <div id="boot" aria-hidden="true" style="position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--boot-bg, #07080b);transition:opacity .4s">
+      <img src="/mark.svg" alt="" width="64" height="64" style="opacity:.9" />
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

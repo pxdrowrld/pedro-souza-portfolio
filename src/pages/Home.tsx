@@ -6,7 +6,7 @@ import Explore from '../components/sections/Explore'
 import WhenVisible from '../components/ui/WhenVisible'
 import type { LayoutContext } from '../components/layout/Layout'
 import { profile } from '../data/profile'
-import { useIsTouch, usePageTitle, useReducedMotion } from '../hooks'
+import { useIsTouch, usePageTitle, useReducedMotion, useThemeColors } from '../hooks'
 
 const tagline = profile.keywords.join(' ✦ ')
 
@@ -16,6 +16,7 @@ export default function Home() {
   const { introDone } = useOutletContext<LayoutContext>()
   const reduced = useReducedMotion()
   const touch = useIsTouch()
+  const colors = useThemeColors()
 
   return (
     <>
@@ -32,7 +33,7 @@ export default function Home() {
             fontWeight={700}
             interactive={!touch}
             edgeFade={0.12}
-            separatorColor="#c7d2fe"
+            separatorColor={colors.accent}
             className="font-display"
           />
         </WhenVisible>

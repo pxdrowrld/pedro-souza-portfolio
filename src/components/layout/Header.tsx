@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { FiMenu, FiX } from 'react-icons/fi'
 import FxToggle from '../ui/FxToggle'
+import ThemeToggle from '../ui/ThemeToggle'
 import { navItems, profile } from '../../data/profile'
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -42,6 +43,7 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <FxToggle />
+          <ThemeToggle />
           <button
             type="button"
             className="icon-btn md:hidden"

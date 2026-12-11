@@ -21,7 +21,7 @@ export default function AboutCard() {
   }
 
   return (
-    <article className="about-card">
+    <article className="about-card dark-island">
       <p className="about-tab">
         <span className="about-tab-dot" aria-hidden="true" />
         <span className="sm:hidden">{profile.headline.split(' · ')[0]}</span>
@@ -40,9 +40,9 @@ export default function AboutCard() {
           <div className="relative mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
             {profile.about.paragraphs.map((t, i) => (
               <div key={t}>
-                <span className="mb-2 flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[#c7d2fe]/70">
+                <span className="mb-2 flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[var(--accent)]/70">
                   {String(i + 1).padStart(2, '0')}
-                  <span className="h-px w-6 bg-[#c7d2fe]/40" aria-hidden="true" />
+                  <span className="h-px w-6 bg-[var(--accent)]/40" aria-hidden="true" />
                 </span>
                 <p className="text-[15px] leading-relaxed text-white/65">{t}</p>
               </div>

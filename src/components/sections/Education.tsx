@@ -29,11 +29,13 @@ function CourseCard({ course, degree, period, index, lite }: CourseCardProps) {
       </p>
     </div>
   )
-  if (lite) return <PlainCard>{body}</PlainCard>
+  if (lite) return <div className="dark-island"><PlainCard>{body}</PlainCard></div>
   return (
-    <PixelCard colors={['#e8ecff', '#c7d2fe', '#ffd9b0']} gap={7} speed={28} radius={18} origin="pointer" className="!h-auto !w-full !place-items-stretch">
-      {body}
-    </PixelCard>
+    <div className="dark-island">
+      <PixelCard colors={['#e8ecff', '#c7d2fe', '#ffd9b0']} gap={7} speed={28} radius={18} origin="pointer" className="!h-auto !w-full !place-items-stretch">
+        {body}
+      </PixelCard>
+    </div>
   )
 }
 
@@ -72,7 +74,7 @@ export default function Education() {
 
           {/* Cursos em linha do tempo */}
           <AnimatedContent distance={50} stagger={0.15} duration={0.9} className="relative grid gap-5 pl-8">
-            <span className="absolute top-2 bottom-2 left-[7px] w-px bg-gradient-to-b from-white/70 via-[#c7d2fe]/40 to-transparent" aria-hidden="true" />
+            <span className="absolute top-2 bottom-2 left-[7px] w-px bg-gradient-to-b from-white/70 via-[var(--accent)]/40 to-transparent" aria-hidden="true" />
             {profile.education.map((e, i) => (
               <div key={e.course} className="relative">
                 <span className="absolute top-7 -left-8 h-[15px] w-[15px] rounded-full border border-white/60 bg-[#0a0b0f] shadow-[0_0_18px_rgba(232,236,255,0.6)]" aria-hidden="true">

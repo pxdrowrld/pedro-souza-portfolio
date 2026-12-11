@@ -1,17 +1,18 @@
 import { Link } from 'react-router'
 import StrokeText from '../reactbits/StrokeText/StrokeText'
 import { profile, navItems } from '../../data/profile'
-import { useReducedMotion } from '../../hooks'
+import { useReducedMotion, useThemeColors } from '../../hooks'
 
 const YEAR = new Date().getFullYear()
 
 export default function Footer() {
   const reduced = useReducedMotion()
+  const colors = useThemeColors()
   return (
     <footer className="relative">
       <div className="container-x flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
         <div>
-          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt={profile.githubUser} className="h-8 w-auto" width={127} height={32} loading="lazy" decoding="async" />
+          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt={profile.githubUser} className="logo-img h-8 w-auto" width={127} height={32} loading="lazy" decoding="async" />
           <p className="mt-3 max-w-xs text-sm text-white/50">{profile.keywords.join(' • ')}</p>
         </div>
         <div className="grid grid-cols-2 gap-10 text-sm">
@@ -34,15 +35,15 @@ export default function Footer() {
 
       {/* Assinatura: o contorno se desenha e a luz enche as letras de cima para baixo */}
       <div className="relative overflow-hidden px-3 pt-4" aria-hidden="true">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-2/3 bg-[radial-gradient(50%_70%_at_50%_45%,rgba(232,236,255,0.08),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-2/3 bg-[radial-gradient(50%_70%_at_50%_45%,color-mix(in_srgb,var(--accent)_10%,transparent),transparent_70%)]" />
         <StrokeText
           text={profile.githubUser}
           fontFamily="Poppins, sans-serif"
           fontWeight={700}
           fontSize={220}
           letterSpacing={-6}
-          strokeColor="#c7d2fe"
-          fillColor="#e9e9ef"
+          strokeColor={colors.accent}
+          fillColor={colors.fg}
           strokeWidth={1.4}
           drawDuration={reduced ? 0.01 : 2.2}
           fillDelay={reduced ? 0 : 0.4}

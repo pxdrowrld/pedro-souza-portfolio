@@ -6,7 +6,7 @@ import ShinyText from '../reactbits/ShinyText/ShinyText'
 import ParticleText from '../reactbits/ParticleText/ParticleText'
 import WhenVisible from '../ui/WhenVisible'
 import LightLayer from '../ui/LightLayer'
-import { useIsTouch } from '../../hooks'
+import { useIsTouch, useThemeColors } from '../../hooks'
 import { useLiteFx } from '../../lib/effects'
 import { useQuality } from '../../lib/quality'
 import ProjectPreview from './ProjectPreview'
@@ -29,6 +29,7 @@ function hexToHslTriplet(hex: string) {
 
 export default function Projects() {
   const touch = useIsTouch()
+  const colors = useThemeColors()
   const lite = useLiteFx()
   const quality = useQuality()
   return (
@@ -45,8 +46,8 @@ export default function Projects() {
               fontFamily="Poppins, sans-serif"
               fontWeight={700}
               fontSize="clamp(3.5rem, 13vw, 10rem)"
-              color="#e9e9ef"
-              highlightColor="#c7d2fe"
+              color={colors.fg}
+              highlightColor={colors.accent}
               particleSize={touch ? 1.6 : 2}
               density={(touch ? 3 : 2) + (quality === 'high' ? 0 : quality === 'medium' ? 1 : 2)}
               intro="gather"
@@ -59,7 +60,7 @@ export default function Projects() {
         )}
         <div className="mb-14" />
 
-        <div className="grid gap-10">
+        <div className="dark-island grid gap-10">
           {projects.map((p, i) => (
             <FadeContent key={p.id} effect="develop" duration={1}>
               <BorderGlow

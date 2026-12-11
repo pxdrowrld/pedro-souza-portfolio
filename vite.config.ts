@@ -12,14 +12,15 @@ function preloadHeroFont(): Plugin {
       order: 'post',
       handler(_html, ctx) {
         const file = Object.keys(ctx.bundle ?? {}).find((k) => k.includes('poppins-latin-700-normal') && k.endsWith('.woff2'))
-        return file ? [{ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `./${file}`, crossorigin: '' }, injectTo: 'head' }] : []
+        return file ? [{ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${file}`, crossorigin: '' }, injectTo: 'head' }] : []
       },
     },
   }
 }
 
 export default defineConfig({
-  base: './',
+  // Caminhos absolutos: com React Router, uma URL como /projetos/ ou /a/b não pode quebrar os assets
+  base: '/',
   plugins: [react(), tailwindcss(), preloadHeroFont()],
   build: {
     target: 'es2020',

@@ -19,7 +19,7 @@ export default function Certifications() {
           {certificationGroups.map((g, gi) => (
             <AnimatedContent key={g.area} once={false} distance={30} stagger={0.06} duration={0.7} className="grid gap-4 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)] md:gap-10">
               <div className="flex items-baseline gap-3 md:block">
-                <span className="font-mono text-[11px] tracking-[0.2em] text-[#c7d2fe]/70">{String(gi + 1).padStart(2, '0')}</span>
+                <span className="font-mono text-[11px] tracking-[0.2em] text-[var(--accent)]/70">{String(gi + 1).padStart(2, '0')}</span>
                 <h3 className="text-lg font-semibold text-white md:mt-2">{g.area}</h3>
               </div>
 
