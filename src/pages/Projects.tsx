@@ -1,9 +1,10 @@
 import ScrollExpand from '../components/reactbits/ScrollExpand/ScrollExpand'
 import LocalProof from '../components/ui/LocalProof'
 import ProjectsSection from '../components/sections/Projects'
+import GithubRepos from '../components/sections/GithubRepos'
 import { usePageTitle, useReducedMotion } from '../hooks'
 
-/** Projetos: os projetos em destaque e a prova de IA local */
+/** Projetos: os projetos em destaque, a prova de IA local e os repositórios do GitHub */
 export default function Projects() {
   usePageTitle('Projetos')
   const reduced = useReducedMotion()
@@ -24,6 +25,8 @@ export default function Projects() {
       >
         <LocalProof />
       </ScrollExpand>
+
+      <GithubRepos />
     </div>
   )
 }

@@ -2,6 +2,7 @@ import { useOutletContext } from 'react-router'
 import CurvedLoop from '../components/reactbits/CurvedLoop/CurvedLoop'
 import ScrollVelocity from '../components/reactbits/ScrollVelocity/ScrollVelocity'
 import Hero from '../components/sections/Hero'
+import Explore from '../components/sections/Explore'
 import WhenVisible from '../components/ui/WhenVisible'
 import type { LayoutContext } from '../components/layout/Layout'
 import { profile } from '../data/profile'
@@ -51,6 +52,8 @@ export default function Home() {
           />
         </WhenVisible>
       </div>
+
+      <Explore />
     </>
   )
 }

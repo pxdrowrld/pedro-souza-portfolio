@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import Button from '../ui/Button'
 import { lazy, Suspense, useRef } from 'react'
 import { FiArrowDown, FiArrowUpRight, FiGithub } from 'react-icons/fi'
 import SplitText from '../reactbits/SplitText/SplitText'
@@ -106,12 +107,12 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
           </Magnet>
           <span className="hidden h-10 w-px bg-white/15 sm:block" />
           <Magnet padding={60} magnetStrength={4}>
-            <a href={profile.socials.github} target="_blank" rel="noreferrer" className="btn-ghost">
+            <Button href={profile.socials.github} target="_blank" rel="noreferrer">
               <FiGithub aria-hidden="true" /> GitHub
-            </a>
+            </Button>
           </Magnet>
           {profile.cvUrl && (
-            <a href={profile.cvUrl} download className="btn-ghost">Baixar CV</a>
+            <Button href={profile.cvUrl} download>Baixar CV</Button>
           )}
         </div>
       </div>

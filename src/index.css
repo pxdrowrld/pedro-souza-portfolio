@@ -32,9 +32,6 @@ body {
 @layer components {
   .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .section { @apply relative py-24 md:py-32; }
-  .btn-ghost {
-    @apply inline-flex items-center gap-2 rounded-[14px] border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-medium text-white/90 transition-colors hover:border-white/35 hover:bg-white/[0.07];
-  }
   .cta { @apply inline-flex items-center px-6 py-3 text-sm font-semibold; }
   .skip-link {
     @apply fixed top-3 left-3 z-[100] -translate-y-20 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-black transition-transform focus:translate-y-0;
