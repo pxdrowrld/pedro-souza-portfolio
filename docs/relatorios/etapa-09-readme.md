@@ -10,7 +10,7 @@ O `README.md` foi reescrito do zero; o antigo descrevia o projeto como "página 
 1. Título, **links do deploy e do repositório logo no topo** (o enunciado pede o link explícito) e descrição.
 2. Print principal (início, desktop, tema escuro).
 3. Funcionalidades: rotas, layout, API, tema, modo leve, responsividade, acessibilidade.
-4. Prints: 4 de desktop (Sobre, Projetos/API, Início claro e o principal) e 3 de celular (Início, menu aberto no tema claro, Projetos).
+4. Prints: 4 de desktop (Certificações, Projetos/API, Início claro e o principal); nenhum mostra o rosto do autor e 3 de celular (Início, menu aberto no tema claro, Projetos).
 5. Tabela de tecnologias.
 6. Estrutura de pastas comentada.
 7. Como rodar localmente: clone, `npm install`, `npm run dev`, mais build, preview, lint e os testes em navegador.

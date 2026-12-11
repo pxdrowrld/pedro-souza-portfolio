@@ -35,3 +35,6 @@ contexto-portfolio.md
 .impeccable/
 .audit.local/
 .vercel/
+
+# Foto do autor: fica só na máquina local e no site publicado, nunca no repositório
+public/avatar.webp

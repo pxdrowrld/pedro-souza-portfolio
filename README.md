@@ -23,9 +23,9 @@ Projeto final da disciplina de desenvolvimento front-end com React.
 
 ### Desktop
 
-| Sobre | Projetos (API do GitHub) |
+| Certificações | Projetos (API do GitHub) |
 |---|---|
-| ![Página Sobre](docs/prints/desktop-sobre-escuro.jpg) | ![Repositórios vindos da API do GitHub](docs/prints/desktop-projetos-github-escuro.jpg) |
+| ![Seção de certificações](docs/prints/desktop-certificacoes-escuro.jpg) | ![Repositórios vindos da API do GitHub](docs/prints/desktop-projetos-github-escuro.jpg) |
 
 Tema claro:
 
@@ -71,6 +71,8 @@ src/
 ```
 
 ## Como rodar localmente
+
+> A foto do autor (`public/avatar.webp`) não fica no repositório, por privacidade. Sem ela, o card da seção Sobre aparece sem foto; para usar a sua, coloque uma imagem nesse caminho.
 
 Precisa do [Node.js](https://nodejs.org) 20.19 ou mais novo e do Git.
 
