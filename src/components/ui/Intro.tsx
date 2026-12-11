@@ -1,20 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 
-const KEY = 'intro-visto'
+import { INTRO_KEY as KEY } from '../../lib/intro'
 
 /**
  * Entrada: a sala está escura, a "janela" da logo acende, o feixe de luz
  * varre a tela e a cortina sobe revelando o site. ~1.6s, só na 1ª visita da aba.
  */
-export function shouldPlayIntro() {
-  try {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
-    return sessionStorage.getItem(KEY) !== '1'
-  } catch {
-    return true
-  }
-}
 
 export default function Intro({ onDone }: { onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null)

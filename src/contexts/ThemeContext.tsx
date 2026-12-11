@@ -1,16 +1,5 @@
-import { createContext, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-
-export type Theme = 'dark' | 'light'
-
-export const THEME_STORAGE_KEY = 'tema'
-
-type ThemeContextValue = {
-  theme: Theme
-  toggleTheme: () => void
-  setTheme: (t: Theme) => void
-}
-
-export const ThemeContext = createContext<ThemeContextValue | null>(null)
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { THEME_STORAGE_KEY, ThemeContext, type Theme } from './theme-context'
 
 /** Lê a preferência salva; sem preferência, segue o sistema operacional */
 function initialTheme(): Theme {

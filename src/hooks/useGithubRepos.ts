@@ -13,7 +13,6 @@ export function useGithubRepos(user: string) {
 
   useEffect(() => {
     const controller = new AbortController()
-    setState({ status: 'loading' })
     getGithubRepos(user, controller.signal)
       .then((repos) => setState({ status: 'success', repos }))
       .catch((err: unknown) => {
@@ -23,6 +22,10 @@ export function useGithubRepos(user: string) {
     return () => controller.abort()
   }, [user, attempt])
 
-  const retry = useCallback(() => setAttempt((n) => n + 1), [])
+  // O "carregando" é ligado aqui, no evento, e não dentro do efeito
+  const retry = useCallback(() => {
+    setState({ status: 'loading' })
+    setAttempt((n) => n + 1)
+  }, [])
   return { state, retry }
 }

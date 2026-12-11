@@ -13,8 +13,12 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
 
-  // Fecha o painel do celular ao trocar de página
-  useEffect(() => setOpen(false), [pathname])
+  // Fecha o painel do celular ao trocar de página (ajuste de estado durante a renderização)
+  const [lastPath, setLastPath] = useState(pathname)
+  if (pathname !== lastPath) {
+    setLastPath(pathname)
+    setOpen(false)
+  }
 
   // Esc fecha o painel
   useEffect(() => {

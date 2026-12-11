@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { ThemeContext } from '../contexts/ThemeContext'
+import { ThemeContext } from '../contexts/theme-context'
 
 /** Acesso ao tema atual e às funções de troca (precisa estar dentro do ThemeProvider) */
 export function useTheme() {

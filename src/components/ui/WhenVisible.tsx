@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useNearViewport } from '../../hooks'
 
 type Props = { children: ReactNode; className?: string; style?: CSSProperties; margin?: string; keepMounted?: boolean }
@@ -13,9 +13,8 @@ export default function WhenVisible({ children, className, style, margin = '300p
   const ref = useRef<HTMLDivElement>(null)
   const near = useNearViewport(ref, margin)
   const [seen, setSeen] = useState(false)
-  useEffect(() => {
-    if (near) setSeen(true)
-  }, [near])
+  // Ajuste de estado durante a renderização (evita um efeito só para copiar "near")
+  if (near && !seen) setSeen(true)
   const show = keepMounted ? near || seen : near
   return (
     <div ref={ref} className={className} style={style}>
