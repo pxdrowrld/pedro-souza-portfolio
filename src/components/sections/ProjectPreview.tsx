@@ -5,10 +5,10 @@ import type { ProjectPreview as Kind } from '../../data/projects'
  * demonstração). A base esmaecida mostra um trecho do sistema, não ele inteiro.
  */
 const shots: Record<Kind, { src: string; alt: string }> = {
-  workspace: { src: 'projetos/corvelus.webp', alt: 'Tela inicial do Corvelus AI, com o painel de contexto do modelo local' },
-  clips: { src: 'projetos/viceclips.webp', alt: 'Fluxo de captura do ViceClips: fila de lives, etapas da análise e ciclo diário' },
-  clinic: { src: 'projetos/clinica.webp', alt: 'Página inicial do portal do paciente da Clínica-Escola CEUMA' },
-  narrator: { src: 'projetos/narrador.webp', alt: 'Tela de leitura do Vellyun AI com uma campanha de demonstração' },
+  workspace: { src: 'img/projetos/corvelus.webp', alt: 'Tela inicial do Corvelus AI, com o painel de contexto do modelo local' },
+  clips: { src: 'img/projetos/viceclips.webp', alt: 'Fluxo de captura do ViceClips: fila de lives, etapas da análise e ciclo diário' },
+  clinic: { src: 'img/projetos/clinica.webp', alt: 'Página inicial do portal do paciente da Clínica-Escola CEUMA' },
+  narrator: { src: 'img/projetos/narrador.webp', alt: 'Tela de leitura do Vellyun AI com uma campanha de demonstração' },
 }
 
 const SHOT_WIDTH = 1120
