@@ -10,6 +10,7 @@ import WhenVisible from '../ui/WhenVisible'
 import { profile } from '../data/profile'
 import { useIsTouch } from '../hooks'
 import { useLiteFx } from '../effects'
+import { resolutionFor, useQuality } from '../quality'
 
 // Abre como um link comum (window.open é bloqueado em alguns navegadores e visualizadores)
 const Prism = lazy(() => import('../components/reactbits/Prism/Prism'))
@@ -27,6 +28,7 @@ export default function Contact() {
   const [copied, setCopied] = useState(false)
   const touch = useIsTouch()
   const lite = useLiteFx()
+  const quality = useQuality()
 
   const copy = async () => {
     try {
@@ -49,16 +51,16 @@ export default function Contact() {
     <section id="contato" className="section isolate overflow-hidden pb-10">
       {/* Prisma: a luz que sobe do chão no fim da sala escura */}
       {!lite && (
-        <WhenVisible className="light-layer !-z-10 opacity-70 ![mask-image:radial-gradient(55%_45%_at_50%_72%,#000_25%,transparent_75%)]" margin="0px">
+        <WhenVisible className="light-layer !-z-10 opacity-70 ![mask-image:radial-gradient(55%_38%_at_50%_58%,#000_25%,transparent_75%)]" margin="0px">
           <Suspense fallback={null}>
-            <Prism animationType="rotate" timeScale={0.25} height={3.2} baseWidth={5.2} scale={3.4} glow={0.9} noise={0.15} colors={['#e8ecff', '#9fb4ff', '#ffd9b0']} saturation={0.6} dpr={0.75} offset={{ y: 140 }} />
+            <Prism animationType="rotate" timeScale={0.25} height={3.2} baseWidth={5.2} scale={3.4} glow={0.9} noise={0.15} colors={['#e8ecff', '#9fb4ff', '#ffd9b0']} saturation={0.6} dpr={resolutionFor(quality, 0.75)} offset={{ y: 140 }} />
           </Suspense>
         </WhenVisible>
       )}
       <div className="container-x relative text-center">
-        <p className="mb-6 font-mono text-xs tracking-[0.3em] text-white/45 uppercase">04 — Contato</p>
+        <p className="mb-6 font-mono text-xs tracking-[0.3em] text-white/45 uppercase">05 — Contato</p>
         <h2 className="sr-only">Entre em contato</h2>
-        <div className="relative mx-auto h-[clamp(90px,16vw,200px)] max-w-5xl" aria-hidden="true">
+        <div className="fx-layer relative mx-auto h-[clamp(90px,16vw,200px)] max-w-5xl" aria-hidden="true">
           {lite ? (
             <p className="lit flex h-full items-center justify-center font-display text-[clamp(2.25rem,8.5vw,7rem)] leading-none font-bold tracking-[-0.04em]">ENTRE EM CONTATO</p>
           ) : (

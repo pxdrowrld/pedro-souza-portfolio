@@ -7,7 +7,7 @@ const YEAR = new Date().getFullYear()
 export default function Footer() {
   const reduced = useReducedMotion()
   return (
-    <footer className="relative border-t border-white/10">
+    <footer className="relative">
       <div className="container-x flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
         <div>
           <img src={`${import.meta.env.BASE_URL}logo.svg`} alt={profile.githubUser} className="h-8 w-auto" width={127} height={32} loading="lazy" decoding="async" />
@@ -33,7 +33,7 @@ export default function Footer() {
 
       {/* Assinatura: o contorno se desenha e a luz enche as letras de cima para baixo */}
       <div className="relative overflow-hidden px-3 pt-4" aria-hidden="true">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-2/3 bg-[radial-gradient(50%_100%_at_50%_0%,rgba(232,236,255,0.10),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-2/3 bg-[radial-gradient(50%_70%_at_50%_45%,rgba(232,236,255,0.08),transparent_70%)]" />
         <StrokeText
           text={profile.githubUser}
           fontFamily="Poppins, sans-serif"
@@ -56,7 +56,7 @@ export default function Footer() {
         />
       </div>
 
-      <p className="relative border-t border-white/5 py-6 text-center text-xs text-white/35">© {YEAR} {profile.name} · Feito com React, Vite e React Bits</p>
+      <p className="relative py-6 text-center text-xs text-white/35">© {YEAR} {profile.name} · Feito com React, Vite e React Bits</p>
     </footer>
   )
 }

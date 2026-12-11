@@ -11,6 +11,8 @@ type Kernel = [number, number, number][];
 type Rgb = [number, number, number];
 
 export interface DitherVeilProps {
+  /** Ajuste do portfólio: resolução do canvas (padrão: a da tela, até 2) */
+  dpr?: number;
   src?: string;
   fit?: Fit;
   pattern?: Pattern;
@@ -33,7 +35,7 @@ export interface DitherVeilProps {
   style?: CSSProperties;
 }
 
-type Settings = Required<Omit<DitherVeilProps, 'src' | 'className' | 'style'>>;
+type Settings = Required<Omit<DitherVeilProps, 'src' | 'className' | 'style' | 'dpr'>>;
 
 const DEFAULT_SRC = 'https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop';
 
@@ -407,6 +409,7 @@ void main() {
 `;
 
 const DitherVeil = ({
+  dpr,
   src = DEFAULT_SRC,
   fit = 'contain',
   pattern = 'floyd',
@@ -460,7 +463,7 @@ const DitherVeil = ({
     if (!container) return undefined;
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const renderer = new Renderer({ dpr: Math.min(window.devicePixelRatio || 1, 2), alpha: false, antialias: false });
+    const renderer = new Renderer({ dpr: dpr ?? Math.min(window.devicePixelRatio || 1, 2), alpha: false, antialias: false });
     const gl = renderer.gl;
     const canvas = gl.canvas;
     canvas.style.display = 'block';

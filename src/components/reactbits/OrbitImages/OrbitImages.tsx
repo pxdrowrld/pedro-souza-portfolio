@@ -140,7 +140,9 @@ const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : us
 
 const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
-const SAMPLES = 720;
+// Ajuste do portfólio: 720 → 240 amostras (a interpolação entre elas segue lisa e o
+// cálculo, feito com getPointAtLength ao montar, fica 3× mais barato)
+const SAMPLES = 240;
 const FRONT_GROW = 0.3;
 const BACK_SHRINK = 0.45;
 const BACK_DIM = 0.55;

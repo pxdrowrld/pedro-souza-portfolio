@@ -42,18 +42,25 @@ body {
 
 /* ---------- Estética "quarto escuro" ---------- */
 
-/* Texto que reflete a luz: um único campo de luz fixo na tela (vem de cima),
-   então os títulos clareiam quando passam sob a luz e escurecem longe dela. */
+/* Texto que reflete a luz: luz branca vindo de cima com um toque quente à direita.
+   O gradiente fica preso ao próprio título (não à tela): com `background-attachment: fixed`
+   o navegador repintava a página inteira a cada quadro de rolagem, o que derrubava
+   para ~6 FPS os computadores sem placa de vídeo. */
 .lit, .lit * {
   color: transparent !important;
   -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.lit {
   background-image:
     radial-gradient(80% 70% at 50% -10%, #ffffff 0%, #f1f2ff 40%, transparent 75%),
     radial-gradient(45% 40% at 100% 0%, rgba(255, 228, 196, 0.55), transparent 70%),
     linear-gradient(180deg, #e6e8f1 0%, #b4b7c6 100%);
-  background-attachment: fixed;
-  -webkit-background-clip: text;
-  background-clip: text;
+}
+/* Letras separadas (SplitText etc.): só o degradê vertical, senão cada letra ganharia o próprio brilho */
+.lit * {
+  background-image: linear-gradient(180deg, #ffffff 0%, #eceefa 35%, #b4b7c6 100%);
 }
 .lit { filter: drop-shadow(0 0 22px rgba(199, 210, 254, 0.12)); }
 
@@ -120,12 +127,16 @@ body {
   .flow-link::after, .term-caret { animation: none; }
 }
 
-/* Botão "Modo leve", fixo ao lado do Menu */
+/* Camada própria para o que anima por JavaScript: a repintura fica restrita a esse
+   pedaço em vez da página inteira (decisivo em máquinas sem placa de vídeo). */
+.fx-layer { will-change: transform; }
+
+/* Botão "Modo leve", fixo no canto superior direito */
 .fx-toggle {
   position: fixed;
   z-index: 38;
-  top: 30px;
-  right: 127px;
+  top: 24px;
+  right: 24px;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -140,7 +151,7 @@ body {
   transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 @media (max-width: 639px) {
-  .fx-toggle { right: 142px; gap: 0.4rem; padding: 0 0.5rem 0 0.6rem; }
+  .fx-toggle { top: 16px; right: 16px; gap: 0.4rem; padding: 0 0.5rem 0 0.6rem; }
 }
 .fx-toggle:hover { border-color: rgba(199, 210, 254, 0.45); color: #fff; }
 .fx-toggle:focus-visible { outline: 2px solid #c7d2fe; outline-offset: 3px; }
@@ -175,3 +186,86 @@ html[data-fx='lite'] *::after {
 }
 html[data-fx='lite'] .lit { filter: none; }
 html[data-fx='lite'] .flow-link::after { animation: none; }
+
+/* Títulos de seção: letras sobem e acendem uma vez, sem máscara (nada fica cortado) */
+.reveal-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 28ms);
+}
+.reveal-title[data-shown='true'] .reveal-char { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-char { opacity: 1; transform: none; transition: none; }
+}
+
+/* Cartão "dossiê" do Sobre: aba de arquivo, cantos chanfrados, feixe de luz na borda */
+.about-card { --cut: 44px; --notch: 26px; position: relative; }
+.about-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.55rem 2.4rem 0.5rem 1.1rem;
+  white-space: nowrap;
+  max-width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(233, 233, 239, 0.75);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%);
+}
+.about-tab-dot {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: #e8ecff;
+  box-shadow: 0 0 10px 2px rgba(199, 210, 254, 0.7);
+  animation: about-pulse 2.4s ease-in-out infinite;
+}
+@keyframes about-pulse { 50% { opacity: 0.35; } }
+.about-shell {
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.06) 38%, rgba(255, 255, 255, 0.04) 62%, rgba(199, 210, 254, 0.3));
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--notch) 100%, 0 calc(100% - var(--notch)));
+}
+.about-body {
+  --mx: 30%; --my: 0%;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 2.75rem) clamp(1.5rem, 3vw, 2.25rem) clamp(2.25rem, 5vw, 3.5rem);
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), rgba(199, 210, 254, 0.08), transparent 65%),
+    radial-gradient(70% 90% at 0% 35%, rgba(232, 236, 255, 0.08), transparent 70%),
+    linear-gradient(180deg, #111219, #0b0c10);
+  clip-path: polygon(0 0, calc(100% - var(--cut) + 0.5px) 0, 100% calc(var(--cut) - 0.5px), 100% 100%, calc(var(--notch) - 0.5px) 100%, 0 calc(100% - var(--notch) + 0.5px));
+}
+/* feixe vertical na borda esquerda, com um ponto de luz que desce */
+.about-beam {
+  position: absolute; left: clamp(0.9rem, 2vw, 1.35rem); top: 12%; bottom: 14%; width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(232, 236, 255, 0.55) 25%, rgba(199, 210, 254, 0.35) 70%, transparent);
+  box-shadow: 0 0 14px 1px rgba(199, 210, 254, 0.25);
+  overflow: hidden;
+}
+.about-beam-sweep {
+  position: absolute; left: -1px; width: 3px; height: 28%; top: -30%;
+  background: linear-gradient(180deg, transparent, #ffffff, transparent);
+  animation: about-sweep 4.5s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+@keyframes about-sweep { to { transform: translateY(460%); } }
+/* iniciais gigantes em contorno, ao fundo */
+.about-mark {
+  position: absolute; right: -0.06em; bottom: -0.28em;
+  font-family: Poppins, sans-serif; font-weight: 800;
+  font-size: clamp(9rem, 18vw, 15rem); line-height: 1; letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.07);
+  pointer-events: none; user-select: none;
+}
+html[data-fx='lite'] .about-beam-sweep, html[data-fx='lite'] .about-tab-dot { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .about-beam-sweep, .about-tab-dot { animation: none; }
+  .about-beam-sweep { display: none; }
+}

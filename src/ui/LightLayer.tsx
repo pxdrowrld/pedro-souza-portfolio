@@ -1,6 +1,7 @@
 import { lazy, Suspense, type CSSProperties } from 'react'
 import WhenVisible from './WhenVisible'
 import { useLiteFx } from '../effects'
+import { resolutionFor, useQuality } from '../quality'
 
 const SideRays = lazy(() => import('../components/reactbits/SideRays/SideRays'))
 
@@ -28,7 +29,10 @@ export default function LightLayer({
   style,
 }: { origin?: Origin; intensity?: number; opacity?: number; warm?: boolean; className?: string; style?: CSSProperties }) {
   const lite = useLiteFx()
-  if (lite) {
+  const quality = useQuality()
+  // Sem placa de vídeo (qualidade baixa), criar um contexto WebGL por seção é o que mais pesa:
+  // usa o mesmo degradê estático do modo leve.
+  if (lite || quality === 'low') {
     const at = STATIC_AT[origin]
     const tint = warm ? '255,217,176' : '199,210,254'
     return (
@@ -52,7 +56,7 @@ export default function LightLayer({
           spread={0.9}
           dust={0.25}
           followMouse={false}
-          maxDevicePixelRatio={0.75}
+          maxDevicePixelRatio={resolutionFor(quality, 0.75)}
         />
       </Suspense>
     </WhenVisible>

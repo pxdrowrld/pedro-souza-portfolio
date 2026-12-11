@@ -1,5 +1,3 @@
-import ScrollReveal from '../components/reactbits/ScrollReveal/ScrollReveal'
-import SpotlightCard from '../components/reactbits/SpotlightCard/SpotlightCard'
 import CountUp from '../components/reactbits/CountUp/CountUp'
 import AnimatedContent from '../components/reactbits/AnimatedContent/AnimatedContent'
 import FadeContent from '../components/reactbits/FadeContent/FadeContent'
@@ -7,7 +5,7 @@ import ProfileCard from '../components/reactbits/ProfileCard/ProfileCard'
 import Education from './Education'
 import LightLayer from '../ui/LightLayer'
 import SectionTitle from '../ui/SectionTitle'
-import Corners from '../ui/Corners'
+import AboutCard from '../ui/AboutCard'
 import { profile } from '../data/profile'
 import { projects } from '../data/projects'
 import { skills } from '../data/skills'
@@ -16,7 +14,6 @@ import { scrollToSection, useIsTouch } from '../hooks'
 const stats = [
   { value: projects.length, label: 'projetos' },
   { value: skills.length, label: 'tecnologias' },
-  { value: projects.filter((p) => p.stack.some((s) => /LLM|TTS|Whisper|Ollama/.test(s))).length, label: 'com IA' },
 ]
 
 export default function About() {
@@ -33,7 +30,7 @@ export default function About() {
           <FadeContent effect="develop" duration={1} className="mx-auto w-full max-w-[340px]">
             <ProfileCard
               name={profile.name}
-              title={profile.keywords[1]}
+              title="Software Engineer"
               handle={profile.githubUser}
               status="Disponível"
               statusColor="#34d399"
@@ -46,25 +43,13 @@ export default function About() {
           </FadeContent>
 
           <div className="grid gap-8">
-            <FadeContent effect="focus" duration={1}>
-              <SpotlightCard className="relative !overflow-visible !rounded-none border border-white/10 !p-8 md:!p-10" spotlightColor="rgba(199,210,254,0.18)">
-                <Corners />
-                <ScrollReveal
-                  baseOpacity={0.12}
-                  enableBlur
-                  blurStrength={6}
-                  baseRotation={0}
-                  textClassName="text-[clamp(1.25rem,2.4vw,1.75rem)] leading-snug font-normal text-white"
-                  wordAnimationEnd="center center"
-                >
-                  {profile.about.lead}
-                </ScrollReveal>
-              </SpotlightCard>
-            </FadeContent>
+            <AnimatedContent once={false} distance={30} duration={0.9}>
+              <AboutCard />
+            </AnimatedContent>
 
-            <AnimatedContent distance={40} stagger={0.1} duration={0.8} className="grid grid-cols-3 gap-4">
+            <AnimatedContent once={false} distance={40} stagger={0.1} duration={0.8} className="grid grid-cols-2 gap-4">
               {stats.map((s) => (
-                <div key={s.label} className="border-t border-white/10 pt-4">
+                <div key={s.label} className="border-t border-white/10 pt-4 text-center">
                   <CountUp to={s.value} duration={2} className="font-display text-4xl font-bold tracking-tight text-white tabular-nums md:text-5xl" />
                   <p className="mt-1 text-sm text-white/55">{s.label}</p>
                 </div>

@@ -54,7 +54,7 @@ export default function Skills() {
       <div className="container-x">
         <SectionTitle eyebrow="02 — Stack" center>Habilidades</SectionTitle>
 
-        <WhenVisible className="relative mx-auto -mt-4 mb-6 h-[clamp(300px,42vw,460px)] w-full max-w-3xl">
+        <WhenVisible className="fx-layer relative mx-auto -mt-4 mb-6 h-[clamp(300px,42vw,460px)] w-full max-w-3xl" keepMounted>
           <OrbitImages
             images={orbit}
             altPrefix="Tecnologia"

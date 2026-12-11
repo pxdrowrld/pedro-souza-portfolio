@@ -71,8 +71,7 @@ export const projects: Project[] = [
   },
   {
     id: 'narrador',
-    name: 'Narrador AI',
-    provisional: true,
+    name: 'Vellyun AI',
     category: 'Ficção interativa',
     summary: 'Histórias narradas por IA local.',
     highlights: [

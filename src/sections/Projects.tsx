@@ -8,6 +8,7 @@ import WhenVisible from '../ui/WhenVisible'
 import LightLayer from '../ui/LightLayer'
 import { useIsTouch } from '../hooks'
 import { useLiteFx } from '../effects'
+import { useQuality } from '../quality'
 import ProjectPreview from './ProjectPreview'
 import { projects } from '../data/projects'
 
@@ -29,14 +30,15 @@ function hexToHslTriplet(hex: string) {
 export default function Projects() {
   const touch = useIsTouch()
   const lite = useLiteFx()
+  const quality = useQuality()
   return (
     <section id="projetos" className="section isolate max-sm:overflow-x-clip">
       <LightLayer origin="top-right" intensity={1.5} opacity={0.75} />
       <div className="container-x">
-        <p className="mb-3 font-mono text-xs tracking-[0.3em] text-white/45 uppercase">03 — Trabalho</p>
+        <p className="mb-3 font-mono text-xs tracking-[0.3em] text-white/45 uppercase">04 — Trabalho</p>
         <h2 className={lite ? 'lit font-display text-[clamp(3.5rem,13vw,10rem)] leading-none font-bold tracking-[-0.05em]' : 'sr-only'}>Projetos</h2>
         {!lite && (
-        <WhenVisible className="-mx-5 h-[clamp(140px,20vw,240px)] sm:mx-0" style={{ contain: 'strict' }}>
+        <WhenVisible className="-mx-5 h-[clamp(140px,20vw,240px)] sm:mx-0" style={{ contain: 'strict' }} keepMounted>
           <div aria-hidden="true" className="h-full">
             <ParticleText
               text="Projetos"
@@ -46,7 +48,7 @@ export default function Projects() {
               color="#e9e9ef"
               highlightColor="#c7d2fe"
               particleSize={touch ? 1.6 : 2}
-              density={touch ? 3 : 2}
+              density={(touch ? 3 : 2) + (quality === 'high' ? 0 : quality === 'medium' ? 1 : 2)}
               intro="gather"
               pointerRepel={touch ? 0 : 1}
               clickBurst

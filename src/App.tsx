@@ -1,6 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import StaggeredMenu from './components/reactbits/StaggeredMenu/StaggeredMenu'
 import ClickSpark from './components/reactbits/ClickSpark/ClickSpark'
 import Noise from './components/reactbits/Noise/Noise'
 import GradualBlur from './components/reactbits/GradualBlur/GradualBlur'
@@ -15,6 +14,7 @@ import Intro, { shouldPlayIntro } from './ui/Intro'
 import WhenVisible from './ui/WhenVisible'
 import FxToggle from './ui/FxToggle'
 import { useLiteFx } from './effects'
+import { resolutionFor, startQualityGovernor, useQuality } from './quality'
 import { navItems, profile } from './data/profile'
 
 const Dither = lazy(() => import('./components/reactbits/Dither/Dither'))
@@ -23,6 +23,7 @@ import { scrollToSection, useHashLinks, useIsTouch, useReducedMotion } from './h
 // Seções abaixo da dobra viram chunks separados (carregamento inicial mais leve)
 const About = lazy(() => import('./sections/About'))
 const Skills = lazy(() => import('./sections/Skills'))
+const Certifications = lazy(() => import('./sections/Certifications'))
 const Projects = lazy(() => import('./sections/Projects'))
 const Contact = lazy(() => import('./sections/Contact'))
 const Footer = lazy(() => import('./sections/Footer'))
@@ -33,6 +34,7 @@ export default function App() {
   const reduced = useReducedMotion()
   const touch = useIsTouch()
   const lite = useLiteFx()
+  const quality = useQuality()
   useHashLinks()
   const [intro, setIntro] = useState(shouldPlayIntro)
   const endIntro = useCallback(() => setIntro(false), [])
@@ -47,6 +49,12 @@ export default function App() {
     return () => { if (!w.requestIdleCallback) window.clearTimeout(id) }
   }, [intro])
 
+  // Qualidade adaptativa: mede o FPS real e reduz a resolução dos efeitos se a máquina não acompanhar
+  useEffect(() => {
+    if (!fx || lite) return
+    return startQualityGovernor()
+  }, [fx, lite])
+
   // Seções lazy, fontes e componentes mudam a altura da página depois do mount:
   // recalcula os gatilhos de scroll do GSAP sempre que o layout muda.
   useEffect(() => {
@@ -60,44 +68,23 @@ export default function App() {
     return () => { ro.disconnect(); window.clearTimeout(t) }
   }, [])
 
-  const socialItems = [
-    { label: 'GitHub', link: profile.socials.github },
-    { label: 'LinkedIn', link: profile.socials.linkedin },
-    { label: 'Instagram', link: profile.socials.instagram },
-  ]
-
   return (
     <ClickSpark sparkColor={['#ffffff', '#c7d2fe']} sparkCount={9} sparkRadius={22} disabled={lite}>
       {intro && <Intro onDone={endIntro} />}
       <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
 
       {/* Pontilhado retrô global: bem fraco, atrás de tudo, dá textura à "sala escura" */}
-      {fx && !lite && (
+      {fx && !lite && quality !== 'low' && (
         <div className="pointer-events-none fixed inset-0 -z-10 opacity-[0.08] [mask-image:radial-gradient(90%_80%_at_50%_40%,#000,transparent)]" aria-hidden="true">
           <div className="h-full w-full animate-[light-in_2.5s_ease-out_both]">
           <Suspense fallback={null}>
-            <Dither waveColor={[0.62, 0.64, 0.78]} backgroundColor="#0d0e12" colorNum={2} pixelSize={3} waveSpeed={0.02} waveFrequency={2.5} waveAmplitude={0.32} enableMouseInteraction={false} dpr={0.75} />
+            <Dither waveColor={[0.62, 0.64, 0.78]} backgroundColor="#0d0e12" colorNum={2} pixelSize={3} waveSpeed={0.02} waveFrequency={2.5} waveAmplitude={0.32} enableMouseInteraction={false} dpr={resolutionFor(quality, 0.75)} />
           </Suspense>
           </div>
         </div>
       )}
 
       <FxToggle />
-
-      <StaggeredMenu
-        isFixed
-        position="right"
-        items={navItems}
-        socialItems={socialItems}
-        displaySocials
-        displayItemNumbering
-        logoUrl={`${import.meta.env.BASE_URL}logo.svg`}
-        menuButtonColor="#e9e9ef"
-        openMenuButtonColor="#0d0e12"
-        changeMenuColorOnOpen
-        colors={['#c7d2fe', '#6d5bd0']}
-        accentColor="#6d5bd0"
-      />
 
       {/* Navegação lateral por seções (só em telas bem largas, onde há espaço livre) */}
       <div className="fixed top-1/2 left-6 z-30 hidden -translate-y-1/2 2xl:block">
@@ -114,8 +101,8 @@ export default function App() {
       <main id="conteudo">
         <Hero ready={!intro} />
 
-        <div aria-hidden="true" className="-mt-10 text-white">
-          <WhenVisible className="min-h-[160px]">
+        <div aria-hidden="true" className="fx-layer -mt-10 text-white">
+          <WhenVisible className="min-h-[160px]" keepMounted>
             <CurvedLoop
               marqueeText={`${tagline} ✦ `}
               speed={reduced ? 0 : 1.2}
@@ -137,8 +124,10 @@ export default function App() {
 
           <Skills />
 
+          <Certifications />
+
           {/* A faixa anima a cada quadro: só monta perto da tela (altura reservada = 2 linhas da fonte) */}
-          <div className="border-y border-white/10 py-6 text-white/80" aria-hidden="true">
+          <div className="py-6 text-white/80" aria-hidden="true">
             <WhenVisible className="min-h-[calc(2*clamp(1.75rem,5vw,3.5rem)+2px)]" margin="150px">
             <ScrollVelocity
               texts={['Automation • AI Engineer • Local AI Focus •', 'React • TypeScript • Python • LLMs •']}
@@ -174,18 +163,15 @@ export default function App() {
           <Footer />
         </Suspense>
       </main>
-
-      {fx && !lite && !touch && (
+      {fx && !lite && !touch && quality !== 'low' && (
         <Crosshair color="#c7d2fe" opacity={0.35} thickness={1} targetEffect="lock" targetSelector="a, button" clickPulse fade={0.6} />
       )}
-      {fx && !lite && <Noise opacity={0.05} fps={12} fixed zIndex={60} />}
-      {lite ? (
+      {fx && !lite && quality !== 'low' && <Noise opacity={0.05} fps={12} fixed zIndex={60} />}
+      {/* desfoque de página é caro sem placa de vídeo: no nível baixo vira o degradê do modo leve */}
+      {lite || quality === 'low' ? (
         <div className="pointer-events-none fixed inset-x-0 top-0 z-[35] h-24 bg-gradient-to-b from-[var(--bg)] to-transparent" aria-hidden="true" />
       ) : (
-        <>
-          <GradualBlur target="page" position="top" height="6rem" strength={2} layers={5} zIndex={35} />
-          <GradualBlur target="page" position="bottom" height="5rem" strength={1.5} layers={5} zIndex={30} />
-        </>
+        <GradualBlur target="page" position="top" height="6rem" strength={2} layers={quality === 'high' ? 5 : 3} zIndex={35} />
       )}
     </ClickSpark>
   )

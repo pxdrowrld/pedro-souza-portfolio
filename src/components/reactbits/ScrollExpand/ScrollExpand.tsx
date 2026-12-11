@@ -260,7 +260,7 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
         <div ref={stageRef} className="sticky top-0 w-full overflow-hidden [--se-title-size:4rem] [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)]">
           <div
             ref={frameRef}
-            className="absolute inset-0 [clip-path:inset(21%_29%_21%_29%_round_24px)] [will-change:clip-path]"
+            className="absolute inset-0 [clip-path:inset(21%_29%_21%_29%_round_24px)] [will-change:transform,clip-path]"
           >
             {media}
             <div

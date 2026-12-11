@@ -64,9 +64,9 @@ export default function Education() {
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.06] px-3 py-1.5 text-emerald-200/90">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" /> Em andamento
               </span>
-              <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-white/70">
-                {profile.languages.replace('·', '—')}
-              </span>
+              {profile.languages.map((l) => (
+                <span key={l} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-white/70">{l}</span>
+              ))}
             </div>
           </div>
 

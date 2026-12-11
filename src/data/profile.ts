@@ -23,9 +23,15 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/pedrosndev/',
     instagram: 'https://www.instagram.com/pxdrosouz/',
   },
+  /** Título profissional (igual ao LinkedIn) */
+  headline: 'Software Engineer · Developer · IA · Machine Learning',
+  location: 'São Luís, Maranhão',
   about: {
-    lead: 'Estudante de ADS e Engenharia de Software. Construo ferramentas com IA e automação.',
-    paragraphs: [] as string[],
+    lead: 'Software Engineer em formação, com foco em Inteligência Artificial e Machine Learning.',
+    paragraphs: [
+      'Sempre fui curioso com tecnologia. Gosto de aprender coisas novas, entender como elas funcionam e colocar isso em prática nos meus projetos.',
+      'Hoje aprofundo meus estudos em IA, Machine Learning e desenvolvimento de software, com um objetivo claro: evoluir sempre e construir minha carreira como desenvolvedor.',
+    ],
   },
   institution: {
     short: 'CEUMA',
@@ -38,13 +44,14 @@ export const profile = {
     { course: 'Engenharia de Software', degree: 'Bacharelado', period: '' },
     { course: 'Análise e Desenvolvimento de Sistemas', degree: 'Tecnólogo', period: '' },
   ],
-  languages: 'Inglês · Intermediário',
+  languages: ['Português (pt-BR) — Fluente', 'Inglês — C1 (Avançado)'],
 }
 
 export const navItems = [
   { label: 'Início', ariaLabel: 'Ir para o início', link: '#inicio' },
   { label: 'Sobre', ariaLabel: 'Ir para sobre mim', link: '#sobre' },
   { label: 'Habilidades', ariaLabel: 'Ir para habilidades', link: '#habilidades' },
+  { label: 'Certificações', ariaLabel: 'Ir para certificações', link: '#certificacoes' },
   { label: 'Projetos', ariaLabel: 'Ir para projetos', link: '#projetos' },
   { label: 'Contato', ariaLabel: 'Ir para contato', link: '#contato' },
 ]

@@ -9,6 +9,7 @@ import CircularText from '../components/reactbits/CircularText/CircularText'
 import { profile } from '../data/profile'
 import { useIsTouch, useNearViewport } from '../hooks'
 import { useLiteFx } from '../effects'
+import { resolutionFor, useQuality } from '../quality'
 
 // WebGL/canvas pesados ficam em chunks separados e só carregam com o hero visível
 const LightRays = lazy(() => import('../components/reactbits/LightRays/LightRays'))
@@ -20,6 +21,7 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
   const ref = useRef<HTMLElement>(null)
   const visible = useNearViewport(ref, '0px')
   const lite = useLiteFx()
+  const quality = useQuality()
   const touch = useIsTouch()
 
   return (
@@ -40,7 +42,8 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
               mouseInfluence={0.08}
               noiseAmount={0.08}
               distortion={0.04}
-              maxDevicePixelRatio={1}
+              maxDevicePixelRatio={resolutionFor(quality, 1)}
+              key={quality}
             />
           </Suspense>
         )}
@@ -55,7 +58,7 @@ export default function Hero({ ready = true }: { ready?: boolean }) {
       <div className="pointer-events-auto absolute top-1/2 right-[3%] hidden aspect-square w-[min(32vw,460px)] -translate-y-1/2 [mask-image:radial-gradient(closest-side,#000_70%,transparent)] lg:block" aria-hidden="true">
         {!lite && visible && !touch && (
           <Suspense fallback={null}>
-            <DitherVeil src={art} pattern="bayer" pixelSize={3} palette="duotone" inkColor="#0d0e12" paperColor="#c7d2fe" revealRadius={120} rim={0.6} rimColor="#f0abfc" />
+            <DitherVeil key={quality} dpr={resolutionFor(quality, Math.min(window.devicePixelRatio || 1, 2))} src={art} pattern="bayer" pixelSize={3} palette="duotone" inkColor="#0d0e12" paperColor="#c7d2fe" revealRadius={120} rim={0.6} rimColor="#f0abfc" />
           </Suspense>
         )}
       </div>

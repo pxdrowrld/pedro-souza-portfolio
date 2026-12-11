@@ -3,7 +3,7 @@
  * - linhas: código próprio sem linhas em branco (sem node_modules, builds,
  *   docs nem componentes React Bits copiados): 12.286 + 6.910 + 2.002 + 16.845
  * - testes: casos automatizados (Vitest / pytest / unittest):
- *   Corvelus 341 + ViceClips 274 + Narrador 252
+ *   Corvelus 341 + ViceClips 274 + Vellyun 252
  * Atualize aqui quando os projetos crescerem.
  */
 export const labStats = [

@@ -6,7 +6,7 @@ import type { IconType } from 'react-icons'
 
 export interface Skill { name: string; icon: IconType; color: string; group: 'Front-end' | 'Back-end' | 'IA & Dados' | 'Ferramentas' }
 
-/** Só tecnologias usadas de verdade nos projetos (Corvelus, ViceClips, Clínica Escola, Narrador). */
+/** Só tecnologias usadas de verdade nos projetos (Corvelus, ViceClips, Clínica Escola, Vellyun). */
 export const skills: Skill[] = [
   { name: 'React', icon: SiReact, color: '#61dafb', group: 'Front-end' },
   { name: 'TypeScript', icon: SiTypescript, color: '#3178c6', group: 'Front-end' },
