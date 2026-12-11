@@ -59,7 +59,7 @@ export default function Contact() {
         </WhenVisible>
       )}
       <div className="container-x relative text-center">
-        <p className="mb-6 font-mono text-xs tracking-[0.3em] text-white/45 uppercase">05 — Contato</p>
+        <p className="mb-6 font-mono text-xs tracking-[0.3em] text-white/60 uppercase">05 — Contato</p>
         <h2 className="sr-only">Entre em contato</h2>
         <div className="fx-layer relative mx-auto h-[clamp(90px,16vw,200px)] max-w-5xl" aria-hidden="true">
           {lite ? (

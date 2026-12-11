@@ -23,7 +23,7 @@ export default function SectionTitle({ children, eyebrow, center = false }: { ch
   let i = 0
   return (
     <header className={`mb-12 md:mb-16 ${center ? 'text-center' : ''}`}>
-      <p className="mb-3 font-mono text-xs tracking-[0.3em] text-white/45 uppercase">{eyebrow}</p>
+      <p className="mb-3 font-mono text-xs tracking-[0.3em] text-white/60 uppercase">{eyebrow}</p>
       <h2
         ref={ref}
         data-shown={shown}

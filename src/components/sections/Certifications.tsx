@@ -11,7 +11,7 @@ export default function Certifications() {
       <div className="container-x">
         <SectionTitle eyebrow="03 — Certificações">Certificações</SectionTitle>
 
-        <p className="-mt-6 mb-12 font-mono text-xs tracking-[0.2em] text-white/45 uppercase md:-mt-10">
+        <p className="-mt-6 mb-12 font-mono text-xs tracking-[0.2em] text-white/60 uppercase md:-mt-10">
           {certificationCount} certificados · via Coursera
         </p>
 
@@ -27,9 +27,9 @@ export default function Certifications() {
                 {g.items.map((c) => (
                   <li key={c.title} className="group flex flex-col gap-1 py-4 first:pt-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                     <p className="text-[15px] text-white/85 transition-colors group-hover:text-white md:text-base">{c.title}</p>
-                    <p className="shrink-0 text-sm text-white/45 sm:text-right">
+                    <p className="shrink-0 text-sm text-white/60 sm:text-right">
                       {c.issuer}
-                      {c.issued && <span className="ml-3 font-mono text-xs text-white/30">{c.issued}</span>}
+                      {c.issued && <span className="ml-3 font-mono text-xs text-white/60">{c.issued}</span>}
                     </p>
                   </li>
                 ))}
