@@ -23,3 +23,15 @@ dist-ssr
 *.sln
 *.sw?
 portfolio.zip
+
+# Arquivos internos de trabalho (notas de sessão, logs do Codex, cache de ferramentas)
+CODEX-OTIMIZACAO.md
+CONTEXTO_SESSAO.md
+OTIMIZACAO-RELATORIO.md
+codex-log.txt
+codex-ultima-mensagem.md
+contexto-portfolio.md
+.claude/
+.impeccable/
+.audit.local/
+.vercel/
