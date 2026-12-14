@@ -3,7 +3,7 @@
 **Deploy:** https://pedro-souza-portfolio.vercel.app
 **Repositório:** https://github.com/pxdrowrld/pedro-souza-portfolio
 
-Portfólio pessoal de Pedro Souza, estudante de Engenharia de Software na Universidade CEUMA (São Luís, MA), com foco em Inteligência Artificial e Machine Learning. O site reúne quem eu sou, minha formação, as tecnologias que uso, as certificações, os projetos em que trabalho e os repositórios públicos do meu GitHub, buscados ao vivo pela API.
+Portfólio pessoal de Pedro Souza, estudante de Engenharia de Software/Analise e Desenvolvimento de Software na Universidade CEUMA (São Luís, MA), com foco em Inteligência Artificial e Machine Learning. O site reúne quem eu sou, minha formação, as tecnologias que uso, as certificações, os projetos em que trabalho e os repositórios públicos do meu GitHub, buscados ao vivo pela API.
 
 Projeto final da disciplina de desenvolvimento front-end com React.
 
